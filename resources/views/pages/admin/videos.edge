@@ -1,0 +1,68 @@
+@let(statusLabels = {
+  ready: 'Publicado',
+  pending: 'Envio pendente',
+  failed: 'Falha no envio',
+})
+@let(statusClasses = {
+  ready: 'bg-[var(--color-success)]/10 text-[var(--color-success)]',
+  pending: 'bg-[var(--color-primary-soft)] text-[var(--color-text-soft)]',
+  failed: 'bg-[var(--color-danger)]/10 text-[var(--color-danger)]',
+})
+@layouts.admin({
+  title: 'Vídeos da plataforma',
+  description:
+    'Consulte os vídeos enviados, seus autores e o status de publicação.',
+  resource: 'videos',
+  entity: 'vídeos',
+  records: videos,
+  route: 'admin.videos.index',
+  search,
+  placeholder: 'Buscar por título ou autor',
+})
+  <table
+    class="w-full min-w-[900px] table-fixed border-collapse text-left text-sm leading-5 text-[var(--color-text)]"
+  >
+    <caption class="sr-only">Vídeos enviados à plataforma Luka</caption>
+    <thead class="bg-[var(--color-page)] text-xs leading-[17px] text-[var(--color-text-muted)]">
+      <tr class="[&>th]:px-6 [&>th]:py-6 [&>th]:font-medium">
+        <th scope="col" class="w-[36%]">Título</th>
+        <th scope="col" class="w-[28%]">Autor</th>
+        <th scope="col" class="w-[20%]">Status</th>
+        <th scope="col" class="w-[16%]">Envio</th>
+      </tr>
+    </thead>
+    <tbody>
+      @each(video in videos.all())
+        <tr class="[&>td]:px-6 [&>td]:py-6">
+          <td class="wrap-anywhere font-medium">{{ video.title }}</td>
+          <td class="wrap-anywhere">{{ video.user.fullName || 'Sem nome' }}</td>
+          <td>
+            <span
+              class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{
+                statusClasses[video.status] ||
+                'bg-[var(--color-page)] text-[var(--color-text-muted)]'
+              }}"
+            >
+              {{ statusLabels[video.status] || 'Indisponível' }}
+            </span>
+          </td>
+          <td>
+            <time datetime="{{ video.createdAt.toISODate() }}">
+              {{ video.createdAt.toFormat('dd/MM/yyyy') }}
+            </time>
+          </td>
+        </tr>
+      @else
+        <tr>
+          <td colspan="4" class="px-6 py-12 text-center text-[var(--color-text-muted)]">
+            {{
+              search
+                ? 'Nenhum vídeo encontrado para esta busca.'
+                : 'Nenhum vídeo nesta página.'
+            }}
+          </td>
+        </tr>
+      @end
+    </tbody>
+  </table>
+@end

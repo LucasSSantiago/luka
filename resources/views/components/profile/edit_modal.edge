@@ -1,0 +1,67 @@
+<dialog
+  id="edit-profile-modal"
+  x-ref="dialog"
+  class="profile-modal fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(538px,calc(100%-2rem))] overflow-y-auto rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] px-12 py-10 text-[var(--color-text)] shadow-[var(--shadow-soft)] backdrop:bg-black/45 dark:backdrop:bg-black/60 max-[600px]:p-6"
+  aria-labelledby="edit-profile-title"
+  aria-describedby="edit-profile-description"
+  x-on:cancel.prevent="closeEditor()"
+  x-on:close="editorClosed()"
+  x-on:keydown.tab="trapFocus($event)"
+>
+  <form
+    class="flex flex-col gap-6"
+    x-ref="editForm"
+    x-on:submit.prevent="saveProfile()"
+    :aria-busy="saving"
+  >
+    {{ csrfField() }}
+    <div class="flex flex-col gap-2">
+      <h2 id="edit-profile-title" class="text-[28px] leading-[1.2] font-bold">Editar perfil</h2>
+      <p id="edit-profile-description" class="hint">Altere o nome exibido no seu perfil.</p>
+    </div>
+    @ui.field({ name: 'profile-name', label: 'Nome' })
+      @!ui.input({
+        id: 'profile-name',
+        name: 'fullName',
+        value: $props.get('user').fullName,
+        required: true,
+        maxlength: 255,
+        autocomplete: 'name',
+        autofocus: true,
+        class: 'rounded-[var(--radius-lg)]!',
+        'x-ref': 'nameInput',
+        'x-model': 'draftName',
+        'x-bind:disabled': 'saving',
+        'x-bind:aria-invalid': 'nameInvalid',
+        'aria-describedby': 'profile-name-error',
+      })
+      <p id="profile-name-error" class="error" x-show="nameInvalid" x-cloak>Informe seu nome.</p>
+    @end
+    @alert.root({
+      variant: 'destructive',
+      'x-data': '{}',
+      'x-show': 'error',
+      class:
+        'profile-modal-error flex items-start gap-3 text-sm text-[var(--color-danger)]',
+    })
+      <span x-text="error"></span>
+    @end
+
+    <div
+      class="flex gap-4 [&_.button]:min-w-0 [&_.button]:flex-1 max-[600px]:flex-col max-[600px]:[&_.button]:w-full max-[600px]:[&_.button]:flex-auto"
+    >
+      @!ui.button({
+        text: 'Cancelar',
+        class: 'button--secondary',
+        'x-on:click': 'closeEditor()',
+        'x-bind:disabled': 'saving',
+      })
+      @!ui.button({
+        text: 'Salvar alterações',
+        type: 'submit',
+        'x-bind:disabled': '!canSave',
+        'x-text': "saving ? 'Salvando…' : 'Salvar alterações'",
+      })
+    </div>
+  </form>
+</dialog>

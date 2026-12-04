@@ -1,33 +1,4 @@
-async function postJson(url, payload, csrfToken) {
-  const response = await fetch(url, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-      'X-CSRF-TOKEN': csrfToken,
-    },
-    body: JSON.stringify(payload),
-  })
-
-  if (response.redirected) {
-    throw new Error('Sua sessão pode ter expirado. Entre novamente.')
-  }
-
-  const data = await response.json().catch(() => ({}))
-
-  if (!response.ok) {
-    const validationMessage = Array.isArray(data.errors)
-      ? data.errors.map((error) => error.message).join(' ')
-      : null
-
-    throw new Error(
-      validationMessage || data.message || `A solicitação falhou (HTTP ${response.status}).`
-    )
-  }
-
-  return data
-}
+import { requestJson } from './http.js'
 
 function uploadFile(url, file, onProgress) {
   return new Promise((resolve, reject) => {
@@ -107,7 +78,7 @@ export default function initVideoUpload() {
 
       message.textContent = 'Solicitando autorização de upload…'
 
-      const authorization = await postJson(
+      const authorization = await requestJson(
         form.action,
         {
           title: form.elements.namedItem('title').value,
@@ -134,7 +105,7 @@ export default function initVideoUpload() {
         encodeURIComponent(authorization.videoId)
       )
 
-      const result = await postJson(completeUrl, {}, csrfToken)
+      const result = await requestJson(completeUrl, {}, csrfToken)
 
       if (result.status !== 'ready') {
         throw new Error('O envio terminou, mas o vídeo ainda não foi confirmado.')

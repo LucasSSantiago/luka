@@ -1,5 +1,5 @@
 {{--
-  Props: title, author, publishedAt, duration, route e routeParams.
+  Props: title, author, authorInitials, publishedAt, duration, route e routeParams.
   author: nome de quem publicou. publishedAt: DateTime do Luxon (video.createdAt).
 
   thumbnail: capa opcional do vídeo; sem ela, usa a arte padrão.
@@ -11,6 +11,13 @@
 @let(publishedAt = $props.get('publishedAt'))
 @let(thumbnail = $props.get('thumbnail'))
 @let(hasLink = $props.get('href') || $props.get('route'))
+@let(authorAvatarProps = {
+  initials: $props.get('authorInitials'),
+  currentUser: $props.get('liveAuthor', false),
+  'aria-hidden': 'true',
+  class:
+    'video-author-avatar inline-flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[var(--color-primary-soft)] text-xs font-semibold text-[var(--color-text)]',
+})
 
 <article {{
   $props
@@ -19,6 +26,9 @@
       'category',
       'duration',
       'author',
+      'authorId',
+      'authorInitials',
+      'liveAuthor',
       'publishedAt',
       'thumbnail',
       'href',
@@ -76,7 +86,34 @@
         class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-[18px] font-medium text-[#71677f] dark:text-[#c2bbd5]"
       >
         @if(author)
-          <span>{{ author }}</span>
+          <span class="inline-flex min-w-0 items-center gap-2">
+            @if($props.get('authorId'))
+              @link({
+                route: 'profile.public',
+                routeParams: { id: $props.get('authorId') },
+                'aria-label': `Ver perfil de ${author}`,
+                'x-bind:aria-label': $props.get('liveAuthor')
+                  ? "'Ver perfil de ' + $store.currentUser.fullName"
+                  : false,
+                class:
+                  'relative z-10 inline-flex shrink-0 rounded-full transition-shadow hover:ring-2 hover:ring-[var(--color-primary)]',
+              })
+                @!avatar(authorAvatarProps)
+              @end
+            @else
+              @!avatar(authorAvatarProps)
+            @end
+            @if($props.get('liveAuthor'))
+              <span
+                data-author="{{ author }}"
+                x-text="$store.currentUser.fullName ?? $el.dataset.author"
+              >
+                {{ author }}
+              </span>
+            @else
+              <span>{{ author }}</span>
+            @end
+          </span>
         @end
         @if(author && publishedAt)
           <span aria-hidden="true">·</span>

@@ -1,0 +1,111 @@
+@let(records = $props.get('records'))
+@let(entity = $props.get('entity'))
+@let(resource = $props.get('resource'))
+@let(firstRecord = records.all().length ? (records.currentPage - 1) * records.perPage + 1 : 0)
+@let(lastRecord = records.all().length ? firstRecord + records.all().length - 1 : 0)
+@let(pageLinkClasses =
+  'inline-flex h-12 min-w-28 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 text-sm font-medium text-[var(--color-text)] transition-colors hover:bg-[var(--color-page)]')
+@let(disabledPageClasses =
+  'h-12 min-w-28 cursor-default! rounded-xl! border-[var(--color-border)]! bg-[var(--color-surface)]! text-sm font-medium! text-[var(--color-text-muted)]! opacity-100!')
+@let(tabs = [
+  { resource: 'users', label: 'Usuários', route: 'admin.users.index' },
+  { resource: 'videos', label: 'Vídeos', route: 'admin.videos.index' },
+])
+@layouts.marketing()
+  <section
+    aria-labelledby="{{ resource }}-title"
+    class="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-10 sm:px-6 lg:p-[72px]"
+  >
+    <header class="flex flex-col gap-8">
+      <h1
+        id="{{ resource }}-title"
+        class="text-3xl font-bold leading-tight text-[var(--color-text)] sm:text-4xl sm:leading-[52px]"
+      >
+        {{ $props.get('title') }}
+      </h1>
+      <p class="text-base leading-[23px] text-[var(--color-text-muted)]">
+        {{ $props.get('description') }}
+      </p>
+    </header>
+
+    <nav aria-label="Navegação administrativa" class="flex gap-4">
+      @each(tab in tabs)
+        @link({
+          route: tab.route,
+          'aria-current': tab.resource === resource ? 'page' : false,
+          class: [
+            'inline-flex h-12 w-40 items-center justify-center rounded-xl px-4 text-sm font-medium',
+            tab.resource === resource
+              ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)]'
+              : 'border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] transition-colors hover:bg-[var(--color-page)]',
+          ],
+        })
+          {{ tab.label }}
+        @end
+      @end
+    </nav>
+    @form({
+      route: $props.get('route'),
+      role: 'search',
+      'aria-label': `Buscar ${entity}`,
+      class: 'flex w-full max-w-[876px] flex-col gap-4 sm:flex-row',
+    })
+      <label for="{{ resource }}-search" class="sr-only">{{ $props.get('placeholder') }}</label>
+      @!ui.input({
+        id: `${resource}-search`,
+        name: 'search',
+        type: 'search',
+        value: $props.get('search', ''),
+        maxlength: 200,
+        placeholder: $props.get('placeholder'),
+        class: 'h-12! min-w-0 rounded-xl! border! font-normal sm:flex-1',
+      })
+      @!ui.button({
+        text: 'Buscar',
+        type: 'submit',
+        class: 'h-12 shrink-0 rounded-xl! text-sm font-medium! sm:w-30',
+      })
+    @end
+
+    <div
+      role="region"
+      aria-label="Tabela de {{ entity }}"
+      tabindex="0"
+      class="overflow-x-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]"
+    >
+      {{{ await $slots.main() }}}
+    </div>
+
+    <div
+      class="flex flex-col gap-4 text-sm text-[var(--color-text-muted)] sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p role="status">
+        Mostrando
+        {{ firstRecord }}–{{ lastRecord }}
+        de
+        {{ records.total }}
+        {{ entity }}
+      </p>
+      <nav aria-label="Paginação de {{ entity }}" class="flex gap-4">
+        @if(records.getPreviousPageUrl())
+          @link({
+            href: records.getPreviousPageUrl(),
+            rel: 'prev',
+            class: pageLinkClasses,
+          })
+            Anterior
+          @end
+        @else
+          @!ui.button({ text: 'Anterior', disabled: true, class: disabledPageClasses })
+        @end
+        @if(records.getNextPageUrl())
+          @link({ href: records.getNextPageUrl(), rel: 'next', class: pageLinkClasses })
+            Próxima
+          @end
+        @else
+          @!ui.button({ text: 'Próxima', disabled: true, class: disabledPageClasses })
+        @end
+      </nav>
+    </div>
+  </section>
+@end

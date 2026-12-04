@@ -1,5 +1,9 @@
 import Alpine from 'alpinejs'
 import initVideoUpload from './video_upload.js'
+import userProfile from './profile.js'
+
+Alpine.store('currentUser', { fullName: null, initials: null })
+Alpine.data('userProfile', userProfile)
 
 Alpine.data('alert', function () {
   return {
