@@ -115,9 +115,11 @@ export default function initVideoUpload() {
       completed = true
       progress.value = 100
       message.textContent = labels.uploaded
+      window.location.assign(
+        form.dataset.watchUrl.replace('VIDEO_ID', encodeURIComponent(authorization.videoId))
+      )
     } catch (error) {
-      message.textContent =
-        error instanceof Error ? error.message : labels.uploadError
+      message.textContent = error instanceof Error ? error.message : labels.uploadError
     } finally {
       busy = false
       button.disabled = completed

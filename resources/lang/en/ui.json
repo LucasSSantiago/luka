@@ -105,7 +105,7 @@
   "uploadPercent": "Uploading video: {percent}%",
   "confirmingUpload": "Upload received. Confirming the video…",
   "unconfirmedUpload": "The upload finished, but the video has not been confirmed.",
-  "uploaded": "Video uploaded and confirmed.",
+  "uploaded": "Video published! Opening your video…",
   "uploadError": "Could not finish the upload.",
   "uploadMissing": "The file was not found. Finish the upload before confirming.",
   "uploadNotPending": "The video is not waiting for an upload.",
