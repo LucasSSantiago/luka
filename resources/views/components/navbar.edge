@@ -48,7 +48,7 @@
             </button>
           @end
           @!navbar.accountMenu({
-            route: $props.get('accountRoute'),
+            route: $props.get('accountRoute', 'profile.show'),
             label: $props.get('accountLabel', 'Ver perfil'),
           })
         @else

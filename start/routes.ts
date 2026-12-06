@@ -1,8 +1,8 @@
 import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
-const AdminUsersController = () =>
-  import('#controllers/admin/users_controller')
+const AdminUsersController = () => import('#controllers/admin/users_controller')
+const AdminVideosController = () => import('#controllers/admin/videos_controller')
 
 router.get('/', [controllers.Videos, 'index']).as('home')
 
@@ -21,6 +21,12 @@ router
     router.on('/dashboard').render('pages/dashboard').as('dashboard')
     router.post('logout', [controllers.Session, 'destroy'])
 
+    router.get('/perfil', [controllers.Profile, 'show']).as('profile.show')
+    router.get('/perfil/videos', [controllers.Profile, 'videos']).as('profile.videos')
+    router.patch('/perfil', [controllers.Profile, 'update']).as('profile.update')
+    router.post('/perfil/:id/seguir', [controllers.Profile, 'follow']).as('profile.follow')
+    router.delete('/perfil/:id/seguir', [controllers.Profile, 'unfollow']).as('profile.unfollow')
+
     router.post('/videos/uploads', [controllers.Videos, 'startUpload']).as('videos.uploads.start')
 
     router
@@ -31,15 +37,15 @@ router
   })
   .use(middleware.auth())
 
-  router
-  .get('/videos/:id/watch', [controllers.Videos, 'show'])
-  .as('videos.show')
+router.get('/perfil/:id', [controllers.Profile, 'publicProfile']).as('profile.public')
+router.get('/perfil/:id/videos', [controllers.Profile, 'publicVideos']).as('profile.publicVideos')
 
-  router
+router.get('/videos/:id/watch', [controllers.Videos, 'show']).as('videos.show')
+
+router
   .group(() => {
-    router
-      .get('/usuarios', [AdminUsersController, 'index'])
-      .as('users.index')
+    router.get('/usuarios', [AdminUsersController, 'index']).as('users.index')
+    router.get('/videos', [AdminVideosController, 'index']).as('videos.index')
   })
   .prefix('/admin')
   .as('admin')

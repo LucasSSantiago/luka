@@ -11,7 +11,7 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   declare videos: HasMany<typeof Video>
 
   get initials() {
-    const [first, last] = this.fullName ? this.fullName.split(' ') : this.email.split('@')
+    const [first, last] = (this.fullName?.trim() || this.email?.split('@')[0] || 'U').split(/\s+/)
     if (first && last) {
       return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase()
     }

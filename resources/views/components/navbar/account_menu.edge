@@ -11,7 +11,11 @@
       aria-label="Abrir opções da conta"
       class="flex size-10 cursor-pointer list-none items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-primary-soft)] text-sm font-semibold text-[var(--color-text)] transition-shadow hover:ring-4 hover:ring-[var(--color-focus-ring)] [&::-webkit-details-marker]:hidden"
     >
-      @!avatar({ initials: auth.user.initials, 'aria-hidden': 'true' })
+      @!avatar({
+        initials: auth.user.initials,
+        currentUser: true,
+        'aria-hidden': 'true',
+      })
     </summary>
     <div
       class="absolute top-13 right-0 w-60 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-2 shadow-[var(--shadow-soft)]"
@@ -24,7 +28,11 @@
           {{ $props.get('label', 'Ver perfil') }}
         @end
       @else
-        <button type="button" disabled class="block w-full cursor-default! rounded-lg px-3 py-2 text-left text-sm text-[var(--color-text-muted)]">
+        <button
+          type="button"
+          disabled
+          class="block w-full cursor-default! rounded-lg px-3 py-2 text-left text-sm text-[var(--color-text-muted)]"
+        >
           {{ $props.get('label', 'Ver perfil') }}
         </button>
       @end

@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="240" viewBox="0 0 1440 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Capa do perfil" clip-path="url(#clip0_0_112)">
+<rect width="1440" height="240" fill="#B8B8FF"/>
+<ellipse id="Forma org&#195;&#162;nica / capa" opacity="0.75" cx="1390" cy="80" rx="340" ry="240" fill="#FFD8BE"/>
+<ellipse id="Forma org&#195;&#162;nica / capa secund&#195;&#161;ria" opacity="0.82" cx="130" cy="282.5" rx="305" ry="172.5" fill="#FFEEDD"/>
+<ellipse id="Forma org&#195;&#162;nica / detalhe" opacity="0.38" cx="1050" cy="290" rx="230" ry="145" fill="#FFEEDD"/>
+</g>
+<defs>
+<clipPath id="clip0_0_112">
+<rect width="1440" height="240" fill="white"/>
+</clipPath>
+</defs>
+</svg>

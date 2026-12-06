@@ -1,0 +1,71 @@
+@layouts.app({
+  title: isOwnProfile ? 'Meu Perfil' : user.fullName,
+  navbar: { exploreRoute: 'home' },
+})
+  <div
+    class="profile-page [&_.button]:rounded-[var(--radius-lg)]! [&_.button]:text-sm! [&_.button]:font-medium!"
+    x-data="userProfile"
+    data-name="{{ user.fullName }}"
+    data-initials="{{ user.initials }}"
+    data-own-profile="{{ isOwnProfile ? 'true' : 'false' }}"
+    data-following="{{ following ? 'true' : 'false' }}"
+    data-follow-url="{{ isOwnProfile ? '' : urlFor('profile.follow', { id: user.id }) }}"
+    data-update-url="{{ isOwnProfile ? urlFor('profile.update') : '' }}"
+    data-videos-url="{{
+      isOwnProfile
+        ? urlFor('profile.videos')
+        : urlFor('profile.publicVideos', { id: user.id })
+    }}"
+    data-videos-error="{{ videosError ? 'true' : 'false' }}"
+    data-video-count="{{ videos.length }}"
+  >
+    @!profile.header({ user, videoCount: videos.length, isOwnProfile, following })
+
+    <section
+      class="container profile-videos max-w-6xl pt-6 pb-18"
+      aria-labelledby="profile-videos-title"
+      :aria-busy="videosLoading"
+    >
+      <h2
+        id="profile-videos-title"
+        class="mb-5 text-[length:var(--text-xl)] leading-[35px] font-bold"
+      >
+        {{ isOwnProfile ? 'Meus vídeos publicados' : 'Vídeos publicados' }}
+      </h2>
+
+      <p class="hint" role="status" x-show="videosLoading" x-cloak>
+        {{ isOwnProfile ? 'Carregando seus vídeos…' : 'Carregando vídeos…' }}
+      </p>
+      <div class="profile-videos-error stack" x-show="videosError && !videosLoading" x-cloak>
+        <p class="error" role="alert">
+          {{
+            isOwnProfile
+              ? 'Não foi possível carregar seus vídeos. Tente novamente.'
+              : 'Não foi possível carregar os vídeos. Tente novamente.'
+          }}
+        </p>
+        @!ui.button({
+          text: 'Tentar novamente',
+          class: 'button--secondary w-52',
+          'x-on:click': 'reloadVideos()',
+        })
+      </div>
+      <div x-ref="videosContent" x-show="!videosError && !videosLoading">
+        @include('components/profile/videos')
+      </div>
+    </section>
+    @alert.root({
+      variant: 'success',
+      role: 'status',
+      class:
+        'container profile-feedback mb-6 flex max-w-6xl items-start gap-3 text-sm text-[var(--color-success)]',
+      'x-data': '{}',
+      'x-show': 'success',
+    })
+      <span x-text="success"></span>
+    @end
+    @if(isOwnProfile)
+      @!profile.editModal({ user })
+    @end
+  </div>
+@end

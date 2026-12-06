@@ -1,0 +1,14 @@
+<div class="video-grid grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+  @each(video in $props.get('videos', []))
+    @!videoCard({
+      title: video.title,
+      author: video.user.fullName,
+      authorId: video.user.id,
+      authorInitials: video.user.initials,
+      liveAuthor: $props.get('ownVideos', false),
+      publishedAt: video.createdAt,
+      route: 'videos.show',
+      routeParams: { id: video.id },
+    })
+  @end
+</div>
