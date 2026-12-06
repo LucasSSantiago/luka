@@ -174,5 +174,6 @@
   "unavailableSoon": "coming soon",
   "authQuote": "A space to take care of yourself.",
   "authPitch": "Care for your mind and body",
-  "authPitchText": "Find wellness practices on Luka."
+  "authPitchText": "Find wellness practices on Luka.",
+  "searchResults": "Results for “{search}”"
 }

@@ -1,10 +1,31 @@
 @layouts.marketing()
   <section class="mx-auto w-full max-w-[1344px] px-6 py-12">
-    <h1 class="mb-8 text-2xl font-bold">{{ t('ui.home') }}</h1>
+    <h1 class="mb-8 text-2xl font-bold">
+      {{ search ? t('ui.searchResults', { search }) : t('ui.home') }}
+    </h1>
     @if(videos.length)
       @!videoGrid({ videos })
     @else
-      <p class="text-[var(--color-text-muted)]">{{ t('ui.noVideos') }}</p>
+      <p class="text-[var(--color-text-muted)]">
+        {{ search ? t('ui.videosNoSearch') : t('ui.noVideos') }}
+      </p>
+    @end
+    @if(videos.hasPages)
+      <nav
+        aria-label="{{ t('ui.paginationEntity', { entity: t('ui.videos') }) }}"
+        class="mt-8 flex items-center justify-between gap-4"
+      >
+        @if(videos.currentPage > 1)
+          <a href="{{ videos.getPreviousPageUrl() }}" rel="prev" class="button">
+            {{ t('ui.previous') }}
+          </a>
+        @end
+        @if(videos.hasMorePages)
+          <a href="{{ videos.getNextPageUrl() }}" rel="next" class="button ml-auto">
+            {{ t('ui.next') }}
+          </a>
+        @end
+      </nav>
     @end
   </section>
 @end

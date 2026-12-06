@@ -1,4 +1,4 @@
-@let(searchRoute = $props.get('route'))
+@let(searchRoute = $props.get('route', 'home'))
 @let(searchLabel = $props.get('label', t('ui.search')))
 <form
   action="{{ searchRoute ? urlFor(searchRoute) : urlFor('home') }}"
@@ -6,13 +6,15 @@
   role="search"
   aria-label="{{ searchLabel }}"
   class="relative w-full"
-  x-data="{ canSearch: {{ !!searchRoute }} }"
-  x-on:submit="if (!canSearch) $event.preventDefault()"
 >
   <label for="navbar-search" class="sr-only">{{ searchLabel }}</label>
-  <span class="pointer-events-none absolute top-3 left-4 text-[var(--color-text-muted)]">
+  <button
+    type="submit"
+    aria-label="{{ t('ui.searchButton') }}"
+    class="absolute inset-y-0 left-0 flex w-11 items-center justify-center rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-primary)]"
+  >
     @svg('lucide:search', { width: 20, height: 20, 'aria-hidden': 'true' })
-  </span>
+  </button>
   @!ui.input({
     id: 'navbar-search',
     name: 'q',

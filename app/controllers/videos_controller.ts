@@ -261,9 +261,32 @@ export default class VideosController {
     return view.render('pages/videos/show', { ...interactions, playbackUrl, moreVideos })
   }
 
-  async index({ view }: HttpContext) {
-    const videos = await Video.published().preload('user').orderBy('createdAt', 'desc')
+  async index({ request, view }: HttpContext) {
+    const input = request.input('q', '')
+    const search = typeof input === 'string' ? input.trim().slice(0, 200) : ''
+    const requestedPage = Number(request.input('page', 1))
+    const page =
+      Number.isSafeInteger(requestedPage) && requestedPage > 0
+        ? Math.min(requestedPage, 1_000_000)
+        : 1
+    const query = Video.published().preload('user')
 
-    return view.render('pages/home', { videos })
+    if (search) {
+      const pattern = `%${search.replace(/[\\%_]/g, '\\$&')}%`
+      query.where((matches) => {
+        matches
+          .whereRaw("title LIKE ? ESCAPE '\\'", [pattern])
+          .orWhereRaw("description LIKE ? ESCAPE '\\'", [pattern])
+          .orWhereHas('user', (user) => {
+            user.whereRaw("full_name LIKE ? ESCAPE '\\'", [pattern])
+          })
+      })
+    }
+
+    const videos = await query.orderBy('createdAt', 'desc').orderBy('id', 'desc').paginate(page, 12)
+    videos.baseUrl('/')
+    if (search) videos.queryString({ q: search })
+
+    return view.render('pages/home', { videos, search })
   }
 }
