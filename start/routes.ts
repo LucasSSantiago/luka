@@ -8,6 +8,28 @@ const AdminVideosController = () => import('#controllers/admin/videos_controller
 router.get('/', [controllers.Videos, 'index']).as('home')
 
 router
+  .on('/sobre')
+  .render('pages/information', {
+    page: 'about',
+    sections: ['project', 'community', 'care', 'development'],
+  })
+  .as('information.about')
+router
+  .on('/termos')
+  .render('pages/information', {
+    page: 'terms',
+    sections: ['access', 'content', 'respect', 'removal', 'limits'],
+  })
+  .as('information.terms')
+router
+  .on('/privacidade')
+  .render('pages/information', {
+    page: 'privacy',
+    sections: ['data', 'purpose', 'cookies', 'storage', 'control', 'changes'],
+  })
+  .as('information.privacy')
+
+router
   .post('/language', ({ request, response, session }) => {
     const locale = request.input('locale')
     if (!isSupportedLocale(locale)) return response.badRequest()

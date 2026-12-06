@@ -1,8 +1,7 @@
 @let(items = [
-  { label: t('ui.about'), route: $props.get('aboutRoute') },
-  { label: t('ui.contact'), route: $props.get('contactRoute') },
-  { label: t('ui.conditions'), route: $props.get('termsRoute') },
-  { label: t('ui.privacy'), route: $props.get('privacyRoute') },
+  { label: t('ui.about'), route: $props.get('aboutRoute', 'information.about') },
+  { label: t('ui.conditions'), route: $props.get('termsRoute', 'information.terms') },
+  { label: t('ui.privacy'), route: $props.get('privacyRoute', 'information.privacy') },
 ])
 
 <footer class="mt-10 shrink-0 border-t border-[var(--color-border)] bg-[var(--color-surface)]">

@@ -1,0 +1,80 @@
+{
+  "about": {
+    "title": "About Luka",
+    "intro": "A space to share knowledge and practices for physical and mental well-being.",
+    "sections": {
+      "project": {
+        "title": "A project built for learning",
+        "body": "Luka is an academic project developed for the Full Stack Web Development course at the Federal Rural University of Rio de Janeiro (UFRRJ). The platform brings together creating, sharing and watching videos in a community focused on well-being."
+      },
+      "community": {
+        "title": "Content and community",
+        "body": "You can explore published videos and discover creators. With an account, you can publish your own videos, like and comment. Our goal is to encourage respectful exchanges of experiences and access to educational content."
+      },
+      "care": {
+        "title": "Responsible well-being",
+        "body": "Content reflects its authors’ experiences and opinions. It is intended for informational and educational purposes and does not replace personalized professional guidance."
+      },
+      "development": {
+        "title": "Under development",
+        "body": "Luka is an evolving academic prototype. Features and content may change during development, and the platform may experience interruptions or unavailability."
+      }
+    }
+  },
+  "terms": {
+    "title": "Terms of use",
+    "intro": "These guidelines explain the basic rules for participating in Luka.",
+    "sections": {
+      "access": {
+        "title": "Using the platform",
+        "body": "Use Luka responsibly and respectfully. Some features require an account. Provide accurate registration information, keep your password secure and do not use another person’s account without permission."
+      },
+      "content": {
+        "title": "Responsibility for publications",
+        "body": "Only publish content you created or are authorized to share, including images, music and other people’s participation. Creators retain authorship; by publishing, you allow Luka to store and display the content to provide the platform’s features."
+      },
+      "respect": {
+        "title": "Community and safety",
+        "body": "Do not publish illegal, discriminatory or threatening content, or expose other people’s personal data without permission. Respect participants in comments and do not use the platform for harassment, spam or unauthorized access attempts."
+      },
+      "removal": {
+        "title": "Managing your content",
+        "body": "You can remove your own videos from your profile page and delete your own comments. The project team may review content and take action to preserve the project’s operation and safety."
+      },
+      "limits": {
+        "title": "Academic purpose and updates",
+        "body": "Luka is an academic project and may undergo changes or interruptions. Keep a copy of the files you publish. These guidelines may be updated as the project evolves, respecting rights provided by applicable law."
+      }
+    }
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "intro": "Learn about the data used to operate this academic prototype.",
+    "sections": {
+      "data": {
+        "title": "Data used",
+        "body": "Registration uses your name, email and password. Passwords are stored as hashes rather than plain text. The platform also records videos and their metadata, comments, likes and relationships between users needed for its features."
+      },
+      "purpose": {
+        "title": "How data is used",
+        "body": "This data enables account authentication, profile display, video publication and playback, interactions and project administration. Information displayed on profiles, videos and comments may be visible to other visitors; avoid publishing sensitive personal data."
+      },
+      "cookies": {
+        "title": "Cookies and preferences",
+        "body": "Luka uses cookies to maintain sessions and protect forms. Your chosen language is kept in the session, and your theme preference is saved in the browser. Selecting “Remember me” enables a persistent cookie to restore authentication for up to 30 days. Signing out revokes that access; blocking cookies may prevent sign-in."
+      },
+      "storage": {
+        "title": "Storage and infrastructure",
+        "body": "Application information is stored in the project database. Video files are uploaded to Azure Blob Storage, a Microsoft service used to store and serve videos. Technical access to data should be limited to the people responsible for developing and operating the project."
+      },
+      "control": {
+        "title": "Control over your data",
+        "body": "You can edit your profile name, remove your videos and delete your comments using the available features. Removing a video requests deletion of its Azure file and removes its database record and interactions. For questions about access, correction or deletion of other personal data, reach out to the academic project team."
+      },
+      "changes": {
+        "title": "Project development",
+        "body": "This policy describes the current version of Luka and may be updated when data handling or features change. The platform does not yet provide a self-service option to delete an entire account."
+      }
+    }
+  }
+}

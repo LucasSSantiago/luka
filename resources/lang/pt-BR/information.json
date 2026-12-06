@@ -1,0 +1,80 @@
+{
+  "about": {
+    "title": "Sobre o Luka",
+    "intro": "Um espaço para compartilhar conhecimentos e práticas de bem-estar físico e mental.",
+    "sections": {
+      "project": {
+        "title": "Um projeto feito para aprender",
+        "body": "O Luka é um projeto acadêmico desenvolvido para a disciplina de Desenvolvimento Web Full Stack da Universidade Federal Rural do Rio de Janeiro (UFRRJ). A plataforma reúne a experiência de criar, compartilhar e assistir a vídeos em uma comunidade voltada ao bem-estar."
+      },
+      "community": {
+        "title": "Conteúdo e comunidade",
+        "body": "Aqui você pode explorar vídeos publicados, conhecer criadores e, com uma conta, publicar seus próprios vídeos, curtir e comentar. Nosso objetivo é incentivar a troca respeitosa de experiências e o acesso a conteúdos educativos."
+      },
+      "care": {
+        "title": "Bem-estar com responsabilidade",
+        "body": "Os conteúdos representam as experiências e opiniões de seus autores. Eles têm finalidade informativa e educativa e não substituem acompanhamento profissional individualizado."
+      },
+      "development": {
+        "title": "Em desenvolvimento",
+        "body": "O Luka é um protótipo acadêmico em evolução. Recursos e conteúdos podem mudar durante o desenvolvimento, e a plataforma pode apresentar interrupções ou indisponibilidade."
+      }
+    }
+  },
+  "terms": {
+    "title": "Termos de uso",
+    "intro": "Estas orientações apresentam as regras básicas para participar do Luka.",
+    "sections": {
+      "access": {
+        "title": "Uso da plataforma",
+        "body": "Utilize o Luka de forma responsável e respeitosa. Algumas funcionalidades exigem uma conta. Ao se cadastrar, forneça informações corretas, mantenha sua senha protegida e não utilize a conta de outra pessoa sem autorização."
+      },
+      "content": {
+        "title": "Responsabilidade pelas publicações",
+        "body": "Publique apenas conteúdos que você criou ou tem autorização para compartilhar, incluindo imagens, músicas e a participação de outras pessoas. A autoria permanece com o criador; ao publicar, você permite que o Luka armazene e exiba o conteúdo para oferecer as funcionalidades da plataforma."
+      },
+      "respect": {
+        "title": "Convivência e segurança",
+        "body": "Não publique conteúdo ilegal, discriminatório, ameaçador ou que exponha dados pessoais de terceiros sem autorização. Respeite os participantes nos comentários e não utilize a plataforma para assédio, spam ou tentativas de acesso indevido."
+      },
+      "removal": {
+        "title": "Gerenciamento dos seus conteúdos",
+        "body": "Você pode remover seus próprios vídeos pela página do seu perfil e excluir seus próprios comentários. A equipe responsável pode analisar conteúdos e tomar medidas para preservar o funcionamento e a segurança do projeto."
+      },
+      "limits": {
+        "title": "Natureza acadêmica e atualizações",
+        "body": "O Luka é um projeto acadêmico e pode passar por mudanças ou interrupções. Mantenha uma cópia dos arquivos que publicar. Estas orientações podem ser atualizadas conforme o projeto evoluir, respeitando os direitos previstos na legislação aplicável."
+      }
+    }
+  },
+  "privacy": {
+    "title": "Política de privacidade",
+    "intro": "Conheça os dados utilizados no funcionamento deste protótipo acadêmico.",
+    "sections": {
+      "data": {
+        "title": "Dados utilizados",
+        "body": "O cadastro utiliza nome, e-mail e senha. A senha é armazenada na forma de hash, sem ser salva em texto aberto. Também são registrados os vídeos e seus metadados, comentários, curtidas e relações entre usuários necessárias às funcionalidades da plataforma."
+      },
+      "purpose": {
+        "title": "Como os dados são usados",
+        "body": "Esses dados permitem autenticar sua conta, exibir seu perfil, publicar e reproduzir vídeos, registrar interações e administrar o projeto. Informações exibidas nos perfis, vídeos e comentários podem ser visualizadas por outros visitantes; evite publicar dados pessoais sensíveis."
+      },
+      "cookies": {
+        "title": "Cookies e preferências",
+        "body": "O Luka utiliza cookies para manter a sessão e proteger os formulários. O idioma escolhido é mantido na sessão, e a preferência de tema é salva no navegador. Se você marcar “Lembrar de mim”, um cookie persistente poderá restaurar sua autenticação por até 30 dias. Sair da conta revoga esse acesso; bloquear cookies pode impedir o login."
+      },
+      "storage": {
+        "title": "Armazenamento e infraestrutura",
+        "body": "As informações da aplicação são armazenadas no banco de dados do projeto. Os arquivos de vídeo são enviados ao Azure Blob Storage, serviço da Microsoft utilizado para armazenar e disponibilizar os vídeos. O acesso técnico aos dados deve se limitar às pessoas responsáveis pelo desenvolvimento e pela operação do projeto."
+      },
+      "control": {
+        "title": "Controle dos seus dados",
+        "body": "Você pode editar seu nome de perfil, remover seus vídeos e excluir seus comentários usando os recursos disponíveis. Ao remover um vídeo, a aplicação solicita a exclusão do arquivo no Azure e remove o registro e suas interações do banco. Para questões sobre acesso, correção ou exclusão de outros dados pessoais, procure a equipe responsável pelo projeto acadêmico."
+      },
+      "changes": {
+        "title": "Evolução do projeto",
+        "body": "Esta política descreve a versão atual do Luka e pode ser atualizada quando o tratamento de dados ou as funcionalidades mudarem. A plataforma ainda não oferece uma opção de exclusão completa da conta pelo próprio usuário."
+      }
+    }
+  }
+}
