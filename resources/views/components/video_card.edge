@@ -10,6 +10,7 @@
 @let(author = $props.get('author'))
 @let(publishedAt = $props.get('publishedAt'))
 @let(thumbnail = $props.get('thumbnail'))
+@let(compact = $props.get('compact', false))
 @let(hasLink = $props.get('href') || $props.get('route'))
 @let(authorAvatarProps = {
   initials: $props.get('authorInitials'),
@@ -31,18 +32,21 @@
       'liveAuthor',
       'publishedAt',
       'thumbnail',
+      'compact',
       'href',
       'route',
       'routeParams',
     ])
     .merge({
       class: [
-        'relative flex w-full min-w-0 flex-col rounded-[20px] border border-[#e1dbf2] bg-[var(--palette-white)] dark:border-[#49405f] dark:bg-[#211d35]',
+        compact
+          ? 'relative grid w-full min-w-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-2 transition-colors hover:bg-[var(--color-page)] focus-within:ring-2 focus-within:ring-[var(--color-focus-ring)]'
+          : 'relative flex w-full min-w-0 flex-col rounded-[20px] border border-[#e1dbf2] bg-[var(--palette-white)] dark:border-[#49405f] dark:bg-[#211d35]',
       ],
     })
     .toAttrs()
 }}>
-  <div class="relative h-[216px] shrink-0 overflow-hidden rounded-[20px]">
+  <div class="relative aspect-video shrink-0 overflow-hidden {{ compact ? 'rounded-lg' : 'rounded-[20px]' }}">
     @if(thumbnail)
       <img
         src="{{ thumbnail }}"
@@ -66,26 +70,28 @@
     @end
   </div>
 
-  <div class="flex min-w-0 flex-col gap-1.5 px-5 py-3 wrap-anywhere">
+  <div class="flex min-w-0 flex-col gap-1.5 wrap-anywhere {{ compact ? 'pr-1' : 'px-5 py-3' }}">
     <h3
-      class="text-[20px] leading-7 font-bold text-[#28223f] dark:text-[var(--palette-ghost-white)]"
+      class="{{ compact ? 'text-sm leading-5 font-semibold text-[var(--color-text)]' : 'min-h-12 text-base leading-6 font-semibold text-[#28223f] dark:text-[var(--palette-ghost-white)]' }}"
     >
       @if(hasLink)
         @link({
           href: $props.get('href') || urlFor($props.get('route'), $props.get('routeParams')),
-          class: 'after:absolute after:inset-0 after:rounded-[20px]',
+          class: compact ? 'after:absolute after:inset-0 after:rounded-xl' : 'after:absolute after:inset-0 after:rounded-[20px]',
         })
-          {{ title }}
+          <span class="line-clamp-2 wrap-anywhere">{{ title }}</span>
         @end
       @else
-        {{ title }}
+        <span class="line-clamp-2 wrap-anywhere">{{ title }}</span>
       @end
     </h3>
     @if(author || publishedAt)
       <div
-        class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-[18px] font-medium text-[#71677f] dark:text-[#c2bbd5]"
+        class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-[18px] font-medium {{ compact ? 'text-[var(--color-text-muted)]' : 'text-[#71677f] dark:text-[#c2bbd5]' }}"
       >
-        @if(author)
+        @if(author && compact)
+          <span class="truncate">{{ author }}</span>
+        @elseif(author)
           <span class="inline-flex min-w-0 items-center gap-2">
             @if($props.get('authorId'))
               @link({

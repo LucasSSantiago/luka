@@ -273,6 +273,52 @@ button {
   opacity: 0.6;
 }
 
+.video-watch-title {
+  font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.65rem);
+  line-height: 1.3;
+}
+
+.video-like {
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.video-like:enabled:hover,
+.video-like[aria-pressed='true'] {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.video-like-icon {
+  fill: transparent;
+}
+
+.video-like[aria-pressed='true'] .video-like-icon {
+  fill: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .video-like-animate .video-like-icon {
+    animation: video-like-fill 360ms ease-out both;
+  }
+
+  @keyframes video-like-fill {
+    0% {
+      fill: transparent;
+      transform: scale(0.85);
+    }
+    55% {
+      fill: var(--color-primary);
+      transform: scale(1.24) rotate(-9deg);
+    }
+    100% {
+      fill: var(--color-primary);
+      transform: scale(1);
+    }
+  }
+}
+
 .button--secondary {
   background: var(--color-surface);
   border-color: var(--color-border);

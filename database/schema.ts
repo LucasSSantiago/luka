@@ -53,8 +53,10 @@ export class VideoCommentSchema extends BaseModel {
 }
 
 export class VideoLikeSchema extends BaseModel {
-  static $columns = ['userId', 'videoId'] as const
+  static $columns = ['reaction', 'userId', 'videoId'] as const
   $columns = VideoLikeSchema.$columns
+  @column()
+  declare reaction: string
   @column()
   declare userId: number
   @column({ isPrimary: true })

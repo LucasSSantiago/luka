@@ -10,6 +10,7 @@ export default function initVideoInteractions() {
     const form = event.target
     const action = form.dataset.interaction
     if (!action) return
+    const isReaction = action === 'like'
 
     event.preventDefault()
     if (busy) return
@@ -22,7 +23,7 @@ export default function initVideoInteractions() {
     busy = true
     section.setAttribute('aria-busy', 'true')
     buttons.forEach((button) => (button.disabled = true))
-    message.textContent = 'Salvando…'
+    message.textContent = isReaction ? '' : 'Salvando…'
 
     try {
       const response = await fetch(form.action, {
@@ -42,8 +43,19 @@ export default function initVideoInteractions() {
           result.errors?.[0]?.message ||
             (response.status === 422
               ? 'Confira o comentário enviado.'
-              : 'Não foi possível salvar a interação.')
+              : `Não foi possível salvar a interação (HTTP ${response.status}).`)
         )
+      }
+
+      if (isReaction) {
+        const reactions = content.querySelector('[data-video-reactions]')
+        reactions.innerHTML = result.html
+        const button = reactions.querySelector(`[data-interaction="${action}"] button`)
+        if (button?.getAttribute('aria-pressed') === 'true') {
+          button.classList.add('video-like-animate')
+        }
+        button?.focus({ preventScroll: true })
+        return
       }
 
       const draft = field?.value
@@ -61,11 +73,9 @@ export default function initVideoInteractions() {
       ) {
         newField.value = draft
       }
-      if (action === 'like') content.querySelector('[data-interaction="like"] button')?.focus()
-      else newField?.focus()
+      newField?.focus({ preventScroll: true })
 
       message.textContent = {
-        like: 'Curtidas atualizadas.',
         comment: 'Comentário publicado.',
         delete: 'Comentário excluído.',
       }[action]

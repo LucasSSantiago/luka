@@ -1,26 +1,30 @@
-  <div class="mt-6 flex flex-wrap items-center gap-3">
-    @if(auth.user)
-      @form({
-        route: liked ? 'videos.unlike' : 'videos.like',
-        routeParams: { id: video.id },
-        method: liked ? 'DELETE' : 'POST',
-        'data-interaction': 'like',
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+    <a
+      href="{{ urlFor('profile.public', { id: video.user.id }) }}"
+      class="inline-flex min-w-0 items-center gap-3 rounded-full text-sm font-semibold text-[var(--color-text)] hover:underline"
+    >
+      @!avatar({
+        initials: video.user.initials,
+        'aria-hidden': 'true',
+        class: 'inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-xs text-[var(--color-text)]',
       })
-        @!ui.button({
-          text: liked ? 'Descurtir' : 'Curtir',
-          type: 'submit',
-          class: liked ? 'button--secondary' : '',
-        })
-      @end
-    @end
-    <p class="text-sm text-[var(--color-text-muted)]">
-      {{ likeCount }} {{ likeCount === 1 ? 'curtida' : 'curtidas' }}
-    </p>
+      <span class="wrap-anywhere">{{ video.user.fullName }}</span>
+    </a>
+
+    <div data-video-reactions>
+      @include('partials/video_reactions')
+    </div>
   </div>
 
-  <section id="comments" aria-labelledby="comments-title" class="mt-8 flex flex-col gap-5">
+  @if(video.description)
+    <div class="mt-4 rounded-xl bg-[var(--color-surface)] px-4 py-3">
+      <p class="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed text-[var(--color-text)]">{{ video.description }}</p>
+    </div>
+  @end
+
+  <section id="comments" aria-labelledby="comments-title" class="mt-6 flex flex-col gap-5">
     <h2 id="comments-title" class="text-xl font-semibold text-[var(--color-text)]">
-      Comentários
+      Comentários <span class="ml-1 text-sm font-medium text-[var(--color-text-muted)]">{{ comments.total }}</span>
     </h2>
 
     @if(auth.user)
@@ -30,25 +34,35 @@
         routeParams: { id: video.id },
         method: 'POST',
         'data-interaction': 'comment',
-        class: 'flex flex-col items-start gap-3',
+        class: 'flex items-start gap-3',
       })
-        <div class="w-full">
-          @ui.field({ name: 'body', label: 'Seu comentário' })
+        @!avatar({
+          initials: auth.user.initials,
+          'aria-hidden': 'true',
+          class: 'inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-xs font-semibold text-[var(--color-text)]',
+        })
+        <div class="flex min-w-0 flex-1 flex-col items-end gap-2">
+          <div class="w-full">
+            <label for="body" class="sr-only">Seu comentário</label>
             <textarea
               id="body"
               name="body"
-              rows="3"
+              rows="1"
+              placeholder="Adicione um comentário…"
               required
               maxlength="1000"
               aria-invalid="{{ bodyErrors.length ? 'true' : 'false' }}"
               @if(bodyErrors.length)
                 aria-describedby="body-error"
               @end
-              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-[var(--color-text)]"
+              class="block min-h-9 w-full resize-y border-b border-[var(--color-border)] bg-transparent py-2 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-primary)]"
             >{{ old('body', '') }}</textarea>
-          @end
+            @if(bodyErrors.length)
+              <p id="body-error" class="mt-2 text-sm text-[var(--color-danger)]">{{ bodyErrors.join(' ') }}</p>
+            @end
+          </div>
+          @!ui.button({ text: 'Comentar', type: 'submit', class: 'button--secondary min-h-9! px-4! text-sm' })
         </div>
-        @!ui.button({ text: 'Comentar', type: 'submit' })
       @end
     @else
       <p class="text-sm text-[var(--color-text-muted)]">
@@ -60,9 +74,15 @@
     @end
 
     @if(comments.length)
-      <ul class="grid gap-3">
+      <ul class="grid gap-4">
         @each(comment in comments)
-          <li class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+          <li class="flex items-start gap-3 border-b border-[var(--color-border)] pb-4">
+            @!avatar({
+              initials: comment.user.initials,
+              'aria-hidden': 'true',
+              class: 'inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-xs font-semibold text-[var(--color-text)]',
+            })
+            <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <a
                 href="{{ urlFor('profile.public', { id: comment.user.id }) }}"
@@ -70,6 +90,9 @@
               >
                 {{ comment.user.fullName }}
               </a>
+              <time datetime="{{ comment.createdAt.toISO() }}" class="mr-auto text-xs text-[var(--color-text-muted)]">
+                {{ comment.createdAt.toRelative({ locale: 'pt-BR' }) }}
+              </time>
               @if(auth.user?.id === comment.userId)
                 @form({
                   route: 'videos.comments.destroy',
@@ -77,13 +100,14 @@
                   method: 'DELETE',
                   'data-interaction': 'delete',
                 })
-                  <button type="submit" class="text-sm text-[var(--color-danger)] hover:underline">
-                    Excluir comentário
+                  <button type="submit" aria-label="Excluir comentário" title="Excluir comentário" class="inline-flex size-8 items-center justify-center rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-danger)]">
+                    @svg('lucide:trash-2', { width: 16, height: 16, 'aria-hidden': 'true' })
                   </button>
                 @end
               @end
             </div>
             <p class="mt-2 whitespace-pre-wrap wrap-anywhere text-sm text-[var(--color-text)]">{{ comment.body }}</p>
+            </div>
           </li>
         @end
       </ul>

@@ -1,32 +1,36 @@
 @layouts.marketing({
   navbar: { publishRoute: 'videos.upload' },
 })
-  <main class="mx-auto w-full max-w-5xl px-5 py-10">
-    <article class="flex flex-col gap-4">
-      <h1 class="text-2xl font-semibold text-[var(--color-text)]">{{ video.title }}</h1>
-
+  <main class="mx-auto grid w-full items-start gap-8 px-4 py-5 sm:px-6 sm:py-8 {{ moreVideos.length ? 'max-w-[96rem] lg:grid-cols-[minmax(0,1fr)_minmax(17rem,24rem)]' : 'max-w-5xl' }}">
+    <div class="min-w-0">
       <video
         controls
         playsinline
         preload="metadata"
         aria-label="{{ video.title }}"
-        class="aspect-video w-full rounded-xl bg-black"
+        class="block aspect-video w-full rounded-2xl bg-black"
       >
         <source src="{{ playbackUrl }}" type="video/mp4" />
         Seu navegador não oferece suporte à reprodução de vídeos.
       </video>
 
-      <p class="text-sm text-[var(--color-text-muted)]">Publicado por {{ video.user.fullName }}</p>
-      @if(video.description)
-        <p class="whitespace-pre-line text-[var(--color-text)]">{{ video.description }}</p>
-      @end
-    </article>
+      <h1 class="video-watch-title mt-4 wrap-anywhere font-bold text-[var(--color-text)]">
+        {{ video.title }}
+      </h1>
 
-    <div data-video-interactions>
-      <p data-interaction-message role="status" class="mt-4 text-sm text-[var(--color-text)]"></p>
-      <div data-interaction-content>
-        @include('partials/video_interactions')
+      <div data-video-interactions>
+        <div data-interaction-content>
+          @include('partials/video_interactions')
+        </div>
+        <p data-interaction-message role="status" class="mt-3 text-sm text-[var(--color-text-muted)] empty:sr-only"></p>
       </div>
     </div>
+
+    @if(moreVideos.length)
+      <aside aria-labelledby="more-videos-title" class="flex min-w-0 flex-col gap-3">
+        <h2 id="more-videos-title" class="text-lg font-semibold text-[var(--color-text)]">Mais vídeos</h2>
+        @!videoGrid({ videos: moreVideos, compact: true })
+      </aside>
+    @end
   </main>
 @end

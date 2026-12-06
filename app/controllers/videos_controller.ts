@@ -99,34 +99,49 @@ export default class VideosController {
     }
   }
 
+  private findInteractionVideo(id: string) {
+    return Video.published().select('id', 'userId', 'description').where('id', id).firstOrFail()
+  }
+
   async like(ctx: HttpContext) {
-    const { auth, params } = ctx
-    const user = auth.getUserOrFail()
-    const video = await Video.published().select('id').where('id', params.id).firstOrFail()
-
-    await db
-      .table('video_likes')
-      .insert({ video_id: video.id, user_id: user.id })
-      .onConflict(['video_id', 'user_id'])
-      .ignore()
-
-    return this.renderInteractionResult(ctx, video)
+    return this.setLike(ctx)
   }
 
   async unlike(ctx: HttpContext) {
-    const { auth, params } = ctx
+    return this.setLike(ctx, true)
+  }
+
+  private async setLike(ctx: HttpContext, remove = false) {
+    const { auth, params, request, response, view } = ctx
     const user = auth.getUserOrFail()
-    const video = await Video.published().select('id').where('id', params.id).firstOrFail()
+    const video = await this.findInteractionVideo(params.id)
 
-    await db.from('video_likes').where('video_id', video.id).where('user_id', user.id).delete()
+    if (remove) {
+      await db
+        .from('video_likes')
+        .where({ video_id: video.id, user_id: user.id, reaction: 'like' })
+        .delete()
+    } else {
+      await db
+        .table('video_likes')
+        .insert({ video_id: video.id, user_id: user.id, reaction: 'like' })
+        .onConflict(['video_id', 'user_id'])
+        .merge(['reaction'])
+    }
 
-    return this.renderInteractionResult(ctx, video)
+    if (request.accepts(['html', 'json']) !== 'json') {
+      return response.redirect().toRoute('videos.show', { id: video.id })
+    }
+
+    response.header('Cache-Control', 'no-store')
+    const data = await this.reactionData(video, user.id)
+    return response.ok({ html: await view.render('partials/video_reactions', data) })
   }
 
   async storeComment(ctx: HttpContext) {
     const { auth, params, request } = ctx
     const user = auth.getUserOrFail()
-    const video = await Video.published().select('id').where('id', params.id).firstOrFail()
+    const video = await this.findInteractionVideo(params.id)
     const { body } = await request.validateUsing(createVideoCommentValidator)
 
     await video.related('comments').create({ userId: user.id, body })
@@ -137,7 +152,7 @@ export default class VideosController {
   async destroyComment(ctx: HttpContext) {
     const { auth, params } = ctx
     const user = auth.getUserOrFail()
-    const video = await Video.published().select('id').where('id', params.id).firstOrFail()
+    const video = await this.findInteractionVideo(params.id)
     const comment = await video
       .related('comments')
       .query()
@@ -153,25 +168,31 @@ export default class VideosController {
   private async interactionData(video: Video, userId: number | undefined, requestedPage: number) {
     const page =
       Number.isInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, 1_000_000) : 1
-    const likes = db.from('video_likes').where('video_id', video.id)
-    const [comments, likeCount, ownLike] = await Promise.all([
+    const [comments, reactions] = await Promise.all([
       video
         .related('comments')
         .query()
         .preload('user', (query) => query.select('id', 'fullName'))
         .orderBy('id', 'desc')
         .paginate(page, 20),
-      likes.clone().count('* as total').first(),
-      userId ? likes.clone().where('user_id', userId).first() : undefined,
+      this.reactionData(video, userId),
     ])
     comments.baseUrl(`/videos/${video.id}/watch`)
 
     return {
-      video,
+      ...reactions,
       comments,
-      likeCount: Number(likeCount?.total ?? 0),
-      liked: Boolean(ownLike),
     }
+  }
+
+  private async reactionData(video: Video, userId?: number) {
+    const likes = db.from('video_likes').where({ video_id: video.id, reaction: 'like' })
+    const [likeCount, ownReaction] = await Promise.all([
+      likes.clone().count('* as total').first(),
+      userId ? likes.clone().where('user_id', userId).select('user_id').first() : undefined,
+    ])
+
+    return { video, likeCount: Number(likeCount?.total ?? 0), liked: Boolean(ownReaction) }
   }
 
   private async renderInteractionResult(
@@ -183,7 +204,10 @@ export default class VideosController {
     }
 
     response.header('Cache-Control', 'no-store')
-    const data = await this.interactionData(video, auth.user?.id, Number(request.input('page', 1)))
+    const [data] = await Promise.all([
+      this.interactionData(video, auth.user?.id, Number(request.input('page', 1))),
+      video.load('user', (query) => query.select('id', 'fullName')),
+    ])
 
     return response.ok({ html: await view.render('partials/video_interactions', data) })
   }
@@ -193,15 +217,21 @@ export default class VideosController {
       .where('id', params.id)
       .preload('user', (query) => query.select('id', 'fullName'))
       .firstOrFail()
-    const [playbackUrl, interactions] = await Promise.all([
+    const [playbackUrl, interactions, moreVideos] = await Promise.all([
       this.storage.generateReadUrl(video.blobName),
       this.interactionData(video, auth.user?.id, Number(request.input('page', 1))),
+      Video.published()
+        .whereNot('id', video.id)
+        .preload('user', (query) => query.select('id', 'fullName'))
+        .orderBy('createdAt', 'desc')
+        .orderBy('id', 'desc')
+        .limit(6),
     ])
 
     response.header('Cache-Control', 'no-store')
     response.header('Referrer-Policy', 'no-referrer')
 
-    return view.render('pages/videos/show', { ...interactions, playbackUrl })
+    return view.render('pages/videos/show', { ...interactions, playbackUrl, moreVideos })
   }
 
   async index({ view }: HttpContext) {

@@ -1,0 +1,24 @@
+@if(auth.user)
+  @form({
+    route: liked ? 'videos.unlike' : 'videos.like',
+    routeParams: { id: video.id },
+    'data-interaction': 'like',
+  })
+    <button
+      type="submit"
+      aria-label="Curtir vídeo"
+      aria-pressed="{{ liked ? 'true' : 'false' }}"
+      title="{{ liked ? 'Remover curtida' : 'Curtir vídeo' }}"
+      class="video-like inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[var(--color-border)] px-4 text-sm font-semibold disabled:opacity-60"
+    >
+      @svg('lucide:thumbs-up', { width: 19, height: 19, class: 'video-like-icon', 'aria-hidden': 'true' })
+      <span aria-hidden="true">{{ likeCount }}</span>
+    </button>
+  @end
+  <span class="sr-only" aria-live="polite">{{ likeCount }} {{ likeCount === 1 ? 'curtida' : 'curtidas' }}</span>
+@else
+  <span class="inline-flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
+    @svg('lucide:thumbs-up', { width: 19, height: 19, 'aria-hidden': 'true' })
+    {{ likeCount }} {{ likeCount === 1 ? 'curtida' : 'curtidas' }}
+  </span>
+@end
