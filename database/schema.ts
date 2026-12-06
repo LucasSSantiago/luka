@@ -37,6 +37,30 @@ export class UserSchema extends BaseModel {
   declare updatedAt: DateTime
 }
 
+export class VideoCommentSchema extends BaseModel {
+  static $columns = ['body', 'createdAt', 'id', 'userId', 'videoId'] as const
+  $columns = VideoCommentSchema.$columns
+  @column()
+  declare body: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare userId: number
+  @column()
+  declare videoId: number
+}
+
+export class VideoLikeSchema extends BaseModel {
+  static $columns = ['userId', 'videoId'] as const
+  $columns = VideoLikeSchema.$columns
+  @column()
+  declare userId: number
+  @column({ isPrimary: true })
+  declare videoId: number
+}
+
 export class VideoSchema extends BaseModel {
   static $columns = ['blobName', 'contentType', 'createdAt', 'description', 'id', 'originalFilename', 'sizeBytes', 'status', 'title', 'updatedAt', 'userId'] as const
   $columns = VideoSchema.$columns

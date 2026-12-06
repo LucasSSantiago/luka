@@ -1,0 +1,110 @@
+  <div class="mt-6 flex flex-wrap items-center gap-3">
+    @if(auth.user)
+      @form({
+        route: liked ? 'videos.unlike' : 'videos.like',
+        routeParams: { id: video.id },
+        method: liked ? 'DELETE' : 'POST',
+        'data-interaction': 'like',
+      })
+        @!ui.button({
+          text: liked ? 'Descurtir' : 'Curtir',
+          type: 'submit',
+          class: liked ? 'button--secondary' : '',
+        })
+      @end
+    @end
+    <p class="text-sm text-[var(--color-text-muted)]">
+      {{ likeCount }} {{ likeCount === 1 ? 'curtida' : 'curtidas' }}
+    </p>
+  </div>
+
+  <section id="comments" aria-labelledby="comments-title" class="mt-8 flex flex-col gap-5">
+    <h2 id="comments-title" class="text-xl font-semibold text-[var(--color-text)]">
+      Comentários
+    </h2>
+
+    @if(auth.user)
+      @let(bodyErrors = flashMessages.get('inputErrorsBag', {}).body ?? [])
+      @form({
+        route: 'videos.comments.store',
+        routeParams: { id: video.id },
+        method: 'POST',
+        'data-interaction': 'comment',
+        class: 'flex flex-col items-start gap-3',
+      })
+        <div class="w-full">
+          @ui.field({ name: 'body', label: 'Seu comentário' })
+            <textarea
+              id="body"
+              name="body"
+              rows="3"
+              required
+              maxlength="1000"
+              aria-invalid="{{ bodyErrors.length ? 'true' : 'false' }}"
+              @if(bodyErrors.length)
+                aria-describedby="body-error"
+              @end
+              class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-[var(--color-text)]"
+            >{{ old('body', '') }}</textarea>
+          @end
+        </div>
+        @!ui.button({ text: 'Comentar', type: 'submit' })
+      @end
+    @else
+      <p class="text-sm text-[var(--color-text-muted)]">
+        <a href="{{ urlFor('session.create') }}" class="font-semibold text-[var(--color-primary)] underline">
+          Entre na sua conta
+        </a>
+        para curtir e comentar.
+      </p>
+    @end
+
+    @if(comments.length)
+      <ul class="grid gap-3">
+        @each(comment in comments)
+          <li class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <a
+                href="{{ urlFor('profile.public', { id: comment.user.id }) }}"
+                class="break-all text-sm font-semibold text-[var(--color-text)] hover:underline"
+              >
+                {{ comment.user.fullName }}
+              </a>
+              @if(auth.user?.id === comment.userId)
+                @form({
+                  route: 'videos.comments.destroy',
+                  routeParams: { id: video.id, commentId: comment.id },
+                  method: 'DELETE',
+                  'data-interaction': 'delete',
+                })
+                  <button type="submit" class="text-sm text-[var(--color-danger)] hover:underline">
+                    Excluir comentário
+                  </button>
+                @end
+              @end
+            </div>
+            <p class="mt-2 whitespace-pre-wrap wrap-anywhere text-sm text-[var(--color-text)]">{{ comment.body }}</p>
+          </li>
+        @end
+      </ul>
+    @elseif(comments.total === 0)
+      <p class="text-sm text-[var(--color-text-muted)]">Ainda não há comentários.</p>
+    @else
+      <p class="text-sm text-[var(--color-text-muted)]">Não há comentários nesta página.</p>
+    @end
+
+    @if(comments.hasPages || comments.currentPage > 1)
+      <nav aria-label="Páginas de comentários" class="flex flex-wrap gap-4 text-sm">
+        @if(comments.currentPage > 1)
+          <a href="{{ comments.getPreviousPageUrl() }}#comments" class="text-[var(--color-primary)] underline">
+            Anterior
+          </a>
+        @end
+        @if(comments.hasMorePages)
+          <a href="{{ comments.getNextPageUrl() }}#comments" class="text-[var(--color-primary)] underline">
+            Próxima
+          </a>
+        @end
+      </nav>
+    @end
+  </section>

@@ -9,3 +9,7 @@ export const initiateVideoUploadValidator = vine.create({
   contentType: vine.literal('video/mp4'),
   sizeBytes: vine.number().withoutDecimals().positive().max(MAX_SIZE_BYTES),
 })
+
+export const createVideoCommentValidator = vine.create({
+  body: vine.string().trim().minLength(1).maxLength(1000),
+})

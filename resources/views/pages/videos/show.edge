@@ -3,9 +3,7 @@
 })
   <main class="mx-auto w-full max-w-5xl px-5 py-10">
     <article class="flex flex-col gap-4">
-      <h1 class="text-2xl font-semibold text-[var(--color-text)]">
-        {{ video.title }}
-      </h1>
+      <h1 class="text-2xl font-semibold text-[var(--color-text)]">{{ video.title }}</h1>
 
       <video
         controls
@@ -18,13 +16,17 @@
         Seu navegador não oferece suporte à reprodução de vídeos.
       </video>
 
-      <p class="text-sm text-[var(--color-text-muted)]">
-        Publicado por {{ video.user.fullName }}
-      </p>
-
+      <p class="text-sm text-[var(--color-text-muted)]">Publicado por {{ video.user.fullName }}</p>
       @if(video.description)
         <p class="whitespace-pre-line text-[var(--color-text)]">{{ video.description }}</p>
       @end
     </article>
+
+    <div data-video-interactions>
+      <p data-interaction-message role="status" class="mt-4 text-sm text-[var(--color-text)]"></p>
+      <div data-interaction-content>
+        @include('partials/video_interactions')
+      </div>
+    </div>
   </main>
 @end

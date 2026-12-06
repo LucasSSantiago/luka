@@ -34,6 +34,15 @@ router
       .as('videos.uploads.complete')
 
     router.get('/videos/upload', [controllers.Videos, 'create']).as('videos.upload')
+
+    router.post('/videos/:id/like', [controllers.Videos, 'like']).as('videos.like')
+    router.delete('/videos/:id/like', [controllers.Videos, 'unlike']).as('videos.unlike')
+    router
+      .post('/videos/:id/comments', [controllers.Videos, 'storeComment'])
+      .as('videos.comments.store')
+    router
+      .delete('/videos/:id/comments/:commentId', [controllers.Videos, 'destroyComment'])
+      .as('videos.comments.destroy')
   })
   .use(middleware.auth())
 

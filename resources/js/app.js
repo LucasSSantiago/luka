@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs'
 import initVideoUpload from './video_upload.js'
+import initVideoInteractions from './video_interactions.js'
 import userProfile from './profile.js'
 
 Alpine.store('currentUser', { fullName: null, initials: null })
@@ -38,5 +39,6 @@ Alpine.data('themeToggle', function () {
 })
 
 initVideoUpload()
+initVideoInteractions()
 
 Alpine.start()

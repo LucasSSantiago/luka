@@ -1,6 +1,7 @@
 import AzureBlobService from '#services/azure_blob_service'
-import { initiateVideoUploadValidator } from '#validators/video'
+import { createVideoCommentValidator, initiateVideoUploadValidator } from '#validators/video'
 import type { HttpContext } from '@adonisjs/core/http'
+import db from '@adonisjs/lucid/services/db'
 import { randomUUID } from 'node:crypto'
 import Video from '#models/video'
 
@@ -98,27 +99,114 @@ export default class VideosController {
     }
   }
 
-  async show({ params, view, response }: HttpContext) {
-    const video = await Video.query().where('id', params.id).where('status', 'ready').preload('user').firstOrFail()
+  async like(ctx: HttpContext) {
+    const { auth, params } = ctx
+    const user = auth.getUserOrFail()
+    const video = await Video.published().select('id').where('id', params.id).firstOrFail()
 
-    const playbackUrl = await this.storage.generateReadUrl(video.blobName)
+    await db
+      .table('video_likes')
+      .insert({ video_id: video.id, user_id: user.id })
+      .onConflict(['video_id', 'user_id'])
+      .ignore()
+
+    return this.renderInteractionResult(ctx, video)
+  }
+
+  async unlike(ctx: HttpContext) {
+    const { auth, params } = ctx
+    const user = auth.getUserOrFail()
+    const video = await Video.published().select('id').where('id', params.id).firstOrFail()
+
+    await db.from('video_likes').where('video_id', video.id).where('user_id', user.id).delete()
+
+    return this.renderInteractionResult(ctx, video)
+  }
+
+  async storeComment(ctx: HttpContext) {
+    const { auth, params, request } = ctx
+    const user = auth.getUserOrFail()
+    const video = await Video.published().select('id').where('id', params.id).firstOrFail()
+    const { body } = await request.validateUsing(createVideoCommentValidator)
+
+    await video.related('comments').create({ userId: user.id, body })
+
+    return this.renderInteractionResult(ctx, video)
+  }
+
+  async destroyComment(ctx: HttpContext) {
+    const { auth, params } = ctx
+    const user = auth.getUserOrFail()
+    const video = await Video.published().select('id').where('id', params.id).firstOrFail()
+    const comment = await video
+      .related('comments')
+      .query()
+      .where('id', params.commentId)
+      .where('userId', user.id)
+      .firstOrFail()
+
+    await comment.delete()
+
+    return this.renderInteractionResult(ctx, video)
+  }
+
+  private async interactionData(video: Video, userId: number | undefined, requestedPage: number) {
+    const page =
+      Number.isInteger(requestedPage) && requestedPage > 0 ? Math.min(requestedPage, 1_000_000) : 1
+    const likes = db.from('video_likes').where('video_id', video.id)
+    const [comments, likeCount, ownLike] = await Promise.all([
+      video
+        .related('comments')
+        .query()
+        .preload('user', (query) => query.select('id', 'fullName'))
+        .orderBy('id', 'desc')
+        .paginate(page, 20),
+      likes.clone().count('* as total').first(),
+      userId ? likes.clone().where('user_id', userId).first() : undefined,
+    ])
+    comments.baseUrl(`/videos/${video.id}/watch`)
+
+    return {
+      video,
+      comments,
+      likeCount: Number(likeCount?.total ?? 0),
+      liked: Boolean(ownLike),
+    }
+  }
+
+  private async renderInteractionResult(
+    { auth, request, response, view }: HttpContext,
+    video: Video
+  ) {
+    if (request.accepts(['html', 'json']) !== 'json') {
+      return response.redirect().toRoute('videos.show', { id: video.id })
+    }
+
+    response.header('Cache-Control', 'no-store')
+    const data = await this.interactionData(video, auth.user?.id, Number(request.input('page', 1)))
+
+    return response.ok({ html: await view.render('partials/video_interactions', data) })
+  }
+
+  async show({ auth, params, request, view, response }: HttpContext) {
+    const video = await Video.published()
+      .where('id', params.id)
+      .preload('user', (query) => query.select('id', 'fullName'))
+      .firstOrFail()
+    const [playbackUrl, interactions] = await Promise.all([
+      this.storage.generateReadUrl(video.blobName),
+      this.interactionData(video, auth.user?.id, Number(request.input('page', 1))),
+    ])
 
     response.header('Cache-Control', 'no-store')
     response.header('Referrer-Policy', 'no-referrer')
 
-    return view.render('pages/videos/show', {
-      video,
-      playbackUrl
-    })
+    return view.render('pages/videos/show', { ...interactions, playbackUrl })
   }
 
   async index({ view }: HttpContext) {
-  const videos = await Video.query()
-    .where('status', 'ready')
-    .preload('user')
-    .orderBy('createdAt', 'desc')
+    const videos = await Video.published().preload('user').orderBy('createdAt', 'desc')
 
-  return view.render('pages/home', { videos })
+    return view.render('pages/home', { videos })
   }
-
 }
