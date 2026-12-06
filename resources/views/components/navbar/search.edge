@@ -1,5 +1,5 @@
 @let(searchRoute = $props.get('route'))
-@let(searchLabel = $props.get('label', 'Buscar vídeos ou criadores'))
+@let(searchLabel = $props.get('label', t('ui.search')))
 <form
   action="{{ searchRoute ? urlFor(searchRoute) : urlFor('home') }}"
   method="GET"

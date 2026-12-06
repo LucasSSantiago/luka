@@ -1,6 +1,6 @@
 import { requestJson } from './http.js'
 
-function uploadFile(url, file, onProgress) {
+function uploadFile(url, file, labels, onProgress) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
 
@@ -14,20 +14,20 @@ function uploadFile(url, file, onProgress) {
       if (xhr.status >= 200 && xhr.status < 300) {
         resolve()
       } else {
-        reject(new Error(`O Azure recusou o envio (HTTP ${xhr.status}).`))
+        reject(new Error(labels.azureRejected.replace('STATUS', String(xhr.status))))
       }
     })
 
     xhr.addEventListener('error', () => {
-      reject(new Error('Falha de conexão com o Azure. Confira a rede e o CORS.'))
+      reject(new Error(labels.uploadNetwork))
     })
 
     xhr.addEventListener('timeout', () => {
-      reject(new Error('O tempo limite do envio foi atingido.'))
+      reject(new Error(labels.uploadTimeout))
     })
 
     xhr.addEventListener('abort', () => {
-      reject(new Error('O envio foi interrompido.'))
+      reject(new Error(labels.uploadAborted))
     })
 
     xhr.open('PUT', url)
@@ -44,6 +44,7 @@ export default function initVideoUpload() {
 
   if (!form) return
 
+  const labels = form.dataset
   const button = form.querySelector('button[type="submit"]')
   const message = form.querySelector('#upload-message')
   const progress = form.querySelector('#upload-progress')
@@ -69,14 +70,14 @@ export default function initVideoUpload() {
       const file = form.elements.namedItem('videoFile').files[0]
 
       if (!file || !file.name.toLowerCase().endsWith('.mp4')) {
-        throw new Error('Selecione um arquivo MP4.')
+        throw new Error(labels.selectMp4)
       }
 
       if (file.size <= 0 || file.size > 250_000_000) {
-        throw new Error('O arquivo deve ter entre 1 e 250.000.000 bytes.')
+        throw new Error(labels.fileSize)
       }
 
-      message.textContent = 'Solicitando autorização de upload…'
+      message.textContent = labels.authorizeUpload
 
       const authorization = await requestJson(
         form.action,
@@ -91,14 +92,14 @@ export default function initVideoUpload() {
       )
 
       progressContainer.hidden = false
-      message.textContent = 'Enviando vídeo…'
+      message.textContent = labels.uploading
 
-      await uploadFile(authorization.uploadUrl, file, (percentage) => {
+      await uploadFile(authorization.uploadUrl, file, labels, (percentage) => {
         progress.value = percentage
-        message.textContent = `Enviando vídeo: ${percentage}%`
+        message.textContent = labels.uploadPercent.replace('PERCENT', String(percentage))
       })
 
-      message.textContent = 'Envio recebido. Confirmando o vídeo…'
+      message.textContent = labels.confirmingUpload
 
       const completeUrl = form.dataset.completeUrl.replace(
         'VIDEO_ID',
@@ -108,15 +109,15 @@ export default function initVideoUpload() {
       const result = await requestJson(completeUrl, {}, csrfToken)
 
       if (result.status !== 'ready') {
-        throw new Error('O envio terminou, mas o vídeo ainda não foi confirmado.')
+        throw new Error(labels.unconfirmedUpload)
       }
 
       completed = true
       progress.value = 100
-      message.textContent = 'Vídeo enviado e confirmado com sucesso!'
+      message.textContent = labels.uploaded
     } catch (error) {
       message.textContent =
-        error instanceof Error ? error.message : 'Não foi possível concluir o upload.'
+        error instanceof Error ? error.message : labels.uploadError
     } finally {
       busy = false
       button.disabled = completed

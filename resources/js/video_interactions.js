@@ -4,6 +4,7 @@ export default function initVideoInteractions() {
 
   const content = section.querySelector('[data-interaction-content]')
   const message = section.querySelector('[data-interaction-message]')
+  const labels = section.dataset
   let busy = false
 
   section.addEventListener('submit', async (event) => {
@@ -23,7 +24,7 @@ export default function initVideoInteractions() {
     busy = true
     section.setAttribute('aria-busy', 'true')
     buttons.forEach((button) => (button.disabled = true))
-    message.textContent = isReaction ? '' : 'Salvando…'
+    message.textContent = isReaction ? '' : labels.saving
 
     try {
       const response = await fetch(form.action, {
@@ -34,7 +35,7 @@ export default function initVideoInteractions() {
       })
 
       if (response.redirected || response.status === 401) {
-        throw new Error('Sua sessão expirou. Entre novamente.')
+        throw new Error(labels.expired)
       }
 
       const result = await response.json().catch(() => ({}))
@@ -42,8 +43,8 @@ export default function initVideoInteractions() {
         throw new Error(
           result.errors?.[0]?.message ||
             (response.status === 422
-              ? 'Confira o comentário enviado.'
-              : `Não foi possível salvar a interação (HTTP ${response.status}).`)
+              ? labels.invalid
+              : labels.error.replace('STATUS', String(response.status)))
         )
       }
 
@@ -76,8 +77,8 @@ export default function initVideoInteractions() {
       newField?.focus({ preventScroll: true })
 
       message.textContent = {
-        comment: 'Comentário publicado.',
-        delete: 'Comentário excluído.',
+        comment: labels.posted,
+        delete: labels.deleted,
       }[action]
     } catch (error) {
       message.textContent = error.message

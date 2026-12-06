@@ -1,7 +1,7 @@
 @let(pageTitle = $props.get('title'))
 <!DOCTYPE html>
 <html
-  lang="pt-BR"
+  lang="{{ i18n.locale }}"
   data-theme="{{
     request.plainCookie('app_theme', {
       defaultValue: 'light',

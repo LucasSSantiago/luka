@@ -1,3 +1,7 @@
+function message(name) {
+  return document.querySelector(`meta[name="luka-http-${name}"]`)?.content
+}
+
 export async function requestJson(url, payload, csrfToken, method = 'POST') {
   const response = await fetch(url, {
     method,
@@ -10,8 +14,8 @@ export async function requestJson(url, payload, csrfToken, method = 'POST') {
     body: payload === undefined ? undefined : JSON.stringify(payload),
   })
 
-  if (response.redirected) {
-    throw new Error('Sua sessão pode ter expirado. Entre novamente.')
+  if (response.redirected || response.status === 401) {
+    throw new Error(message('expired'))
   }
 
   const data = await response.json().catch(() => ({}))
@@ -22,7 +26,7 @@ export async function requestJson(url, payload, csrfToken, method = 'POST') {
       : null
 
     throw new Error(
-      validationMessage || data.message || `A solicitação falhou (HTTP ${response.status}).`
+      validationMessage || data.message || message('error')?.replace('STATUS', String(response.status))
     )
   }
 

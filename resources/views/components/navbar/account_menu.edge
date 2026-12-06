@@ -8,7 +8,7 @@
   >
     <summary
       x-ref="toggle"
-      aria-label="Abrir opções da conta"
+      aria-label="{{ t('ui.accountOptions') }}"
       class="flex size-10 cursor-pointer list-none items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-primary-soft)] text-sm font-semibold text-[var(--color-text)] transition-shadow hover:ring-4 hover:ring-[var(--color-focus-ring)] [&::-webkit-details-marker]:hidden"
     >
       @!avatar({
@@ -25,7 +25,7 @@
           route: $props.get('route'),
           class: 'block rounded-lg px-3 py-2 text-sm hover:bg-[var(--color-page)]',
         })
-          {{ $props.get('label', 'Ver perfil') }}
+          {{ $props.get('label', t('ui.profile')) }}
         @end
       @else
         <button
@@ -33,7 +33,7 @@
           disabled
           class="block w-full cursor-default! rounded-lg px-3 py-2 text-left text-sm text-[var(--color-text-muted)]"
         >
-          {{ $props.get('label', 'Ver perfil') }}
+          {{ $props.get('label', t('ui.profile')) }}
         </button>
       @end
       @if(auth.user.isAdmin)
@@ -41,12 +41,12 @@
           route: 'admin.users.index',
           class: 'block rounded-lg px-3 py-2 text-sm hover:bg-[var(--color-page)]',
         })
-          Administrar
+          {{ t('ui.admin') }}
         @end
       @end
       @form({ route: 'session.destroy', method: 'POST' })
         @!ui.button({
-          text: 'Sair',
+          text: t('ui.signOut'),
           type: 'submit',
           class:
             'min-h-10! w-full justify-start! rounded-lg! bg-transparent! px-3! text-sm text-[var(--color-text)]! font-medium! hover:bg-[var(--color-page)]!',

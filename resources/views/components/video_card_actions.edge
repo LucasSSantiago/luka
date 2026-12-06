@@ -1,0 +1,28 @@
+<details
+  class="absolute top-3 right-3 z-20"
+  x-data="{}"
+  x-on:click.outside="if (!$refs.confirmation.open) $el.open = false"
+  x-on:keydown.escape="if ($el.open && !$refs.confirmation.open) { $event.stopPropagation(); $el.open = false; $refs.trigger.focus() }"
+>
+  <summary
+    x-ref="trigger"
+    aria-label="{{ t('ui.videoOptions') }}"
+    class="grid size-9 cursor-pointer list-none place-items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] shadow-sm [&::-webkit-details-marker]:hidden"
+  >
+    @svg('lucide:ellipsis', { width: 19, height: 19, 'aria-hidden': 'true' })
+  </summary>
+  <div class="absolute top-11 right-0 w-max rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-1 shadow-[var(--shadow-soft)]">
+    <button type="button" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--color-danger)] hover:bg-[var(--color-page)]" x-on:click="$refs.confirmation.showModal()">
+      @svg('lucide:trash-2', { width: 16, height: 16, 'aria-hidden': 'true' })
+      {{ t('ui.removeVideo') }}
+    </button>
+  </div>
+  <dialog x-ref="confirmation" aria-labelledby="remove-video-{{ $props.get('videoId') }}" class="m-auto w-[min(24rem,calc(100%-2rem))] rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 text-[var(--color-text)] backdrop:bg-black/50">
+    <h3 id="remove-video-{{ $props.get('videoId') }}" class="text-lg font-semibold">{{ t('ui.removeConfirm') }}</h3>
+    <p class="mt-2 text-sm text-[var(--color-text-muted)]">{{ t('ui.removeWarning') }}</p>
+    @form({ route: 'videos.destroy', routeParams: { id: $props.get('videoId') }, class: 'mt-5 flex flex-wrap justify-end gap-2', 'x-on:submit': '$refs.remove.disabled = true' })
+      @!ui.button({ text: t('ui.cancel'), type: 'button', class: 'button--secondary', autofocus: true, 'x-on:click': '$refs.confirmation.close()' })
+      @!ui.button({ text: t('ui.remove'), type: 'submit', 'x-ref': 'remove' })
+    @end
+  </dialog>
+</details>

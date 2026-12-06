@@ -67,6 +67,10 @@ export default class AzureBlobService {
     }
   }
 
+  async deleteBlob(blobName: string) {
+    await this.containerClient.getBlobClient(blobName).deleteIfExists({ deleteSnapshots: 'include' })
+  }
+
   async generateReadUrl(blobName: string) {
   const now = Date.now()
   const startsOn = new Date(now - 5 * 60 * 1000)

@@ -1,0 +1,21 @@
+{
+  "shared": {
+    "required": "Preencha o campo {{ field }}.",
+    "email": "Informe um e-mail válido.",
+    "accepted": "Você precisa aceitar os termos de uso.",
+    "sameAs": "A confirmação da senha deve ser igual à senha.",
+    "minLength": "O campo {{ field }} deve ter pelo menos {{ min }} caracteres.",
+    "maxLength": "O campo {{ field }} deve ter no máximo {{ max }} caracteres.",
+    "unique": "Esse valor já está em uso."
+  },
+  "fields": {
+    "fullName": "nome",
+    "email": "e-mail",
+    "password": "senha",
+    "passwordConfirmation": "confirmação da senha",
+    "terms": "termos de uso",
+    "title": "título",
+    "description": "descrição",
+    "body": "comentário"
+  }
+}

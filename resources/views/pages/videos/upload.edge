@@ -1,5 +1,5 @@
 @layouts.app({
-  title: 'Publicar vídeo',
+  title: t('ui.publish'),
   navbar: { publishRoute: 'videos.upload' },
 })
   <main class="mx-auto w-full max-w-2xl px-5 py-10">
@@ -8,10 +8,10 @@
       aria-labelledby="upload-title"
     >
       <h1 id="upload-title" class="text-2xl font-semibold text-[var(--color-text)]">
-        Publicar vídeo
+        {{ t('ui.publish') }}
       </h1>
 
-      <p class="mt-2 text-sm text-[var(--color-text-muted)]">Envie um vídeo MP4 de até 250 MB.</p>
+      <p class="mt-2 text-sm text-[var(--color-text-muted)]">{{ t('ui.uploadHint') }}</p>
 
       <form
         id="video-upload-form"
@@ -19,17 +19,30 @@
         method="POST"
         class="mt-6 flex flex-col gap-5"
         data-complete-url="{{ urlFor('videos.uploads.complete', { id: 'VIDEO_ID' }) }}"
+        data-azure-rejected="{{ t('ui.azureRejected', { status: 'STATUS' }) }}"
+        data-upload-network="{{ t('ui.uploadNetwork') }}"
+        data-upload-timeout="{{ t('ui.uploadTimeout') }}"
+        data-upload-aborted="{{ t('ui.uploadAborted') }}"
+        data-select-mp4="{{ t('ui.selectMp4') }}"
+        data-file-size="{{ t('ui.fileSize') }}"
+        data-authorize-upload="{{ t('ui.authorizeUpload') }}"
+        data-uploading="{{ t('ui.uploading') }}"
+        data-upload-percent="{{ t('ui.uploadPercent', { percent: 'PERCENT' }) }}"
+        data-confirming-upload="{{ t('ui.confirmingUpload') }}"
+        data-unconfirmed-upload="{{ t('ui.unconfirmedUpload') }}"
+        data-uploaded="{{ t('ui.uploaded') }}"
+        data-upload-error="{{ t('ui.uploadError') }}"
       >
         {{ csrfField() }}
-        @ui.field({ name: 'title', label: 'Título' })
+        @ui.field({ name: 'title', label: t('ui.videoTitle') })
           @!ui.input({
             name: 'title',
             required: true,
             maxlength: 150,
-            placeholder: 'Ex.: Alongamento para começar o dia',
+            placeholder: t('ui.videoTitleExample'),
           })
         @end
-        @ui.field({ name: 'description', label: 'Descrição (opcional)' })
+        @ui.field({ name: 'description', label: t('ui.descriptionOptional') })
           <textarea
             id="description"
             name="description"
@@ -38,7 +51,7 @@
             class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-page)] px-4 py-3 text-[var(--color-text)]"
           ></textarea>
         @end
-        @ui.field({ name: 'videoFile', label: 'Arquivo de vídeo' })
+        @ui.field({ name: 'videoFile', label: t('ui.videoFile') })
           <input
             id="videoFile"
             name="videoFile"
@@ -49,12 +62,12 @@
             class="block w-full text-sm text-[var(--color-text)]"
           />
           <p id="video-file-help" class="text-sm text-[var(--color-text-muted)]">
-            Selecione um arquivo MP4 de até 250.000.000 bytes.
+            {{ t('ui.uploadHint') }}
           </p>
         @end
 
         <div id="upload-progress-container" hidden>
-          <label for="upload-progress" class="text-sm">Progresso do envio</label>
+          <label for="upload-progress" class="text-sm">{{ t('ui.uploadProgress') }}</label>
           <progress id="upload-progress" max="100" value="0" class="mt-2 block w-full"></progress>
         </div>
 
@@ -65,7 +78,7 @@
           class="text-sm text-[var(--color-text)]"
         ></p>
         @!ui.button({
-          text: 'Enviar vídeo',
+          text: t('ui.uploadSubmit'),
           type: 'submit',
           disabled: true,
           class: 'w-full',

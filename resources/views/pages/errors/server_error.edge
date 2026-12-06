@@ -1,19 +1,8 @@
-@marketing()
-  <div class="home">
-    <article class="prose-card">
-      <div class="pc-top">
-        <span class="pc-status mono tag" style="color: #c0392b;">
-          <span class="dot"></span>
-          {{ error.code || 500 }}
-        </span>
-      </div>
-      <div class="pc-lead">
-        <span>Something broke.</span>
-        <em>The server hit an unexpected error.</em>
-      </div>
-      <p class="pc-para">
-        Try again in a moment. If the problem persists, check the server logs for the underlying exception.
-      </p>
-    </article>
-  </div>
+@layouts.marketing()
+  <section class="mx-auto max-w-xl space-y-3 px-6 py-16">
+    <p class="text-sm text-[var(--color-text-muted)]">500</p>
+    <h1 class="text-2xl font-bold">{{ t('ui.serverError') }}</h1>
+    <p>{{ t('ui.serverErrorText') }}</p>
+    <a href="{{ urlFor('home') }}" class="text-[var(--color-primary)] underline">{{ t('ui.backHome') }}</a>
+  </section>
 @end

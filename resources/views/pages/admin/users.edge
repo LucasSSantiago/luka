@@ -1,36 +1,36 @@
 @layouts.admin({
-  title: 'Usuários da plataforma',
-  description: 'Consulte as contas cadastradas e seus vídeos.',
+  title: t('ui.usersTitle'),
+  description: t('ui.usersDesc'),
   resource: 'users',
-  entity: 'usuários',
+  entity: t('ui.users').toLocaleLowerCase(i18n.locale),
   records: users,
   route: 'admin.users.index',
   search,
-  placeholder: 'Buscar por nome ou e-mail',
+  placeholder: t('ui.usersSearch'),
 })
   <table
     class="w-full min-w-[900px] table-fixed border-collapse text-left text-sm leading-5 text-[var(--color-text)]"
   >
-    <caption class="sr-only">Contas cadastradas na plataforma Luka</caption>
+    <caption class="sr-only">{{ t('ui.usersCaption') }}</caption>
     <thead class="bg-[var(--color-page)] text-xs leading-[17px] text-[var(--color-text-muted)]">
       <tr class="[&>th]:px-6 [&>th]:py-6 [&>th]:font-medium">
-        <th scope="col" class="w-[28%]">Nome</th>
-        <th scope="col" class="w-[32%]">E-mail</th>
-        <th scope="col" class="w-[10%]">Vídeos</th>
-        <th scope="col" class="w-[16%]">Papel</th>
-        <th scope="col" class="w-[14%]">Cadastro</th>
+        <th scope="col" class="w-[28%]">{{ t('ui.fullName') }}</th>
+        <th scope="col" class="w-[32%]">{{ t('ui.email') }}</th>
+        <th scope="col" class="w-[10%]">{{ t('ui.videos') }}</th>
+        <th scope="col" class="w-[16%]">{{ t('ui.role') }}</th>
+        <th scope="col" class="w-[14%]">{{ t('ui.registered') }}</th>
       </tr>
     </thead>
     <tbody>
       @each(user in users.all())
         <tr class="[&>td]:px-6 [&>td]:py-6">
-          <td class="wrap-anywhere font-medium">{{ user.fullName || 'Sem nome' }}</td>
+          <td class="wrap-anywhere font-medium">{{ user.fullName || t('ui.unnamed') }}</td>
           <td class="wrap-anywhere">{{ user.email }}</td>
           <td>{{ user.$extras.videos_count }}</td>
-          <td>{{ user.isAdmin ? 'Administrador' : 'Usuário' }}</td>
+          <td>{{ user.isAdmin ? t('ui.administrator') : t('ui.user') }}</td>
           <td>
             <time datetime="{{ user.createdAt.toISODate() }}">
-              {{ user.createdAt.toFormat('dd/MM/yyyy') }}
+              {{ user.createdAt.setLocale(i18n.locale).toLocaleString() }}
             </time>
           </td>
         </tr>
@@ -39,8 +39,8 @@
           <td colspan="5" class="px-6 py-12 text-center text-[var(--color-text-muted)]">
             {{
               search
-                ? 'Nenhum usuário encontrado para esta busca.'
-                : 'Nenhum usuário nesta página.'
+                ? t('ui.usersNoSearch')
+                : t('ui.usersEmpty')
             }}
           </td>
         </tr>

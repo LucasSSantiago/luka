@@ -24,7 +24,7 @@
 
   <section id="comments" aria-labelledby="comments-title" class="mt-6 flex flex-col gap-5">
     <h2 id="comments-title" class="text-xl font-semibold text-[var(--color-text)]">
-      Comentários <span class="ml-1 text-sm font-medium text-[var(--color-text-muted)]">{{ comments.total }}</span>
+      {{ t('ui.comments') }} <span class="ml-1 text-sm font-medium text-[var(--color-text-muted)]">{{ comments.total }}</span>
     </h2>
 
     @if(auth.user)
@@ -43,12 +43,12 @@
         })
         <div class="flex min-w-0 flex-1 flex-col items-end gap-2">
           <div class="w-full">
-            <label for="body" class="sr-only">Seu comentário</label>
+            <label for="body" class="sr-only">{{ t('ui.commentField') }}</label>
             <textarea
               id="body"
               name="body"
               rows="1"
-              placeholder="Adicione um comentário…"
+              placeholder="{{ t('ui.commentPlaceholder') }}"
               required
               maxlength="1000"
               aria-invalid="{{ bodyErrors.length ? 'true' : 'false' }}"
@@ -61,15 +61,15 @@
               <p id="body-error" class="mt-2 text-sm text-[var(--color-danger)]">{{ bodyErrors.join(' ') }}</p>
             @end
           </div>
-          @!ui.button({ text: 'Comentar', type: 'submit', class: 'button--secondary min-h-9! px-4! text-sm' })
+          @!ui.button({ text: t('ui.comment'), type: 'submit', class: 'button--secondary min-h-9! px-4! text-sm' })
         </div>
       @end
     @else
       <p class="text-sm text-[var(--color-text-muted)]">
         <a href="{{ urlFor('session.create') }}" class="font-semibold text-[var(--color-primary)] underline">
-          Entre na sua conta
+          {{ t('ui.commentLogin') }}
         </a>
-        para curtir e comentar.
+        {{ t('ui.commentLoginReason') }}
       </p>
     @end
 
@@ -91,7 +91,7 @@
                 {{ comment.user.fullName }}
               </a>
               <time datetime="{{ comment.createdAt.toISO() }}" class="mr-auto text-xs text-[var(--color-text-muted)]">
-                {{ comment.createdAt.toRelative({ locale: 'pt-BR' }) }}
+                {{ comment.createdAt.toRelative({ locale: i18n.locale }) }}
               </time>
               @if(auth.user?.id === comment.userId)
                 @form({
@@ -100,7 +100,7 @@
                   method: 'DELETE',
                   'data-interaction': 'delete',
                 })
-                  <button type="submit" aria-label="Excluir comentário" title="Excluir comentário" class="inline-flex size-8 items-center justify-center rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-danger)]">
+                  <button type="submit" aria-label="{{ t('ui.deleteComment') }}" title="{{ t('ui.deleteComment') }}" class="inline-flex size-8 items-center justify-center rounded-full text-[var(--color-text-muted)] hover:text-[var(--color-danger)]">
                     @svg('lucide:trash-2', { width: 16, height: 16, 'aria-hidden': 'true' })
                   </button>
                 @end
@@ -112,21 +112,21 @@
         @end
       </ul>
     @elseif(comments.total === 0)
-      <p class="text-sm text-[var(--color-text-muted)]">Ainda não há comentários.</p>
+      <p class="text-sm text-[var(--color-text-muted)]">{{ t('ui.noComments') }}</p>
     @else
-      <p class="text-sm text-[var(--color-text-muted)]">Não há comentários nesta página.</p>
+      <p class="text-sm text-[var(--color-text-muted)]">{{ t('ui.emptyComments') }}</p>
     @end
 
     @if(comments.hasPages || comments.currentPage > 1)
-      <nav aria-label="Páginas de comentários" class="flex flex-wrap gap-4 text-sm">
+      <nav aria-label="{{ t('ui.commentPages') }}" class="flex flex-wrap gap-4 text-sm">
         @if(comments.currentPage > 1)
           <a href="{{ comments.getPreviousPageUrl() }}#comments" class="text-[var(--color-primary)] underline">
-            Anterior
+            {{ t('ui.previous') }}
           </a>
         @end
         @if(comments.hasMorePages)
           <a href="{{ comments.getNextPageUrl() }}#comments" class="text-[var(--color-primary)] underline">
-            Próxima
+            {{ t('ui.next') }}
           </a>
         @end
       </nav>

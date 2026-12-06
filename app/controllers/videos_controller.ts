@@ -12,6 +12,33 @@ export default class VideosController {
     return view.render('pages/videos/upload')
   }
 
+  async destroy({ auth, params, response, session, logger, i18n }: HttpContext) {
+    const video = await auth
+      .getUserOrFail()
+      .related('videos')
+      .query()
+      .where('id', params.id)
+      .where('status', 'ready')
+      .firstOrFail()
+
+    try {
+      await this.storage.deleteBlob(video.blobName)
+      await Video.query().where('id', video.id).where('userId', video.userId).delete()
+      session.flash('success', i18n.t('ui.removed'))
+    } catch (error) {
+      logger.error(
+        {
+          videoId: video.id,
+          code: error instanceof Error && 'code' in error ? error.code : undefined,
+        },
+        'Unable to remove video'
+      )
+      session.flash('error', i18n.t('ui.removeError'))
+    }
+
+    return response.redirect().status(303).toRoute('profile.show')
+  }
+
   async startUpload({ request, response, auth }: HttpContext) {
     const user = auth.getUserOrFail()
 
@@ -40,7 +67,7 @@ export default class VideosController {
     })
   }
 
-  async completeUpload({ params, response, auth }: HttpContext) {
+  async completeUpload({ params, response, auth, i18n }: HttpContext) {
     const user = auth.getUserOrFail()
 
     const video = await user.related('videos').query().where('id', params.id).firstOrFail()
@@ -53,7 +80,7 @@ export default class VideosController {
     }
 
     if (video.status !== 'pending') {
-      return response.conflict({ message: 'o video não está aguardando upload' })
+      return response.conflict({ message: i18n.t('ui.uploadNotPending') })
     }
 
     try {
@@ -68,13 +95,13 @@ export default class VideosController {
         sizeBytes > 250_000_000
       ) {
         return response.unprocessableEntity({
-          message: 'o arquivo deve ter entre 1 e 250mb',
+          message: i18n.t('ui.fileSize'),
         })
       }
 
       if (properties.contentType !== 'video/mp4') {
         return response.unprocessableEntity({
-          message: 'O tipo declarado do arquivo deve ser video/mp4.',
+          message: i18n.t('ui.uploadMime'),
         })
       }
 
@@ -91,7 +118,7 @@ export default class VideosController {
     } catch (error) {
       if (error instanceof Error && 'code' in error && error.code === 'BlobNotFound') {
         return response.conflict({
-          message: 'O arquivo ainda não foi encontrado. Conclua o envio antes de confirmar',
+          message: i18n.t('ui.uploadMissing'),
         })
       }
 

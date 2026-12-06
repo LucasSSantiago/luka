@@ -1,0 +1,21 @@
+{
+  "shared": {
+    "required": "Enter a value for {{ field }}.",
+    "email": "Enter a valid email address.",
+    "accepted": "You must accept the terms of use.",
+    "sameAs": "The password confirmation must match the password.",
+    "minLength": "The {{ field }} field must have at least {{ min }} characters.",
+    "maxLength": "The {{ field }} field must have at most {{ max }} characters.",
+    "unique": "This value is already in use."
+  },
+  "fields": {
+    "fullName": "name",
+    "email": "email",
+    "password": "password",
+    "passwordConfirmation": "password confirmation",
+    "terms": "terms of use",
+    "title": "title",
+    "description": "description",
+    "body": "comment"
+  }
+}

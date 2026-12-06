@@ -5,6 +5,7 @@ type ParamValue = string | number | bigint | boolean
 export type ScannedRoutes = {
   ALL: {
     'home': { paramsTuple?: []; params?: {} }
+    'language.update': { paramsTuple?: []; params?: {} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
@@ -19,6 +20,7 @@ export type ScannedRoutes = {
     'videos.uploads.start': { paramsTuple?: []; params?: {} }
     'videos.uploads.complete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'videos.upload': { paramsTuple?: []; params?: {} }
+    'videos.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'videos.like': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'videos.unlike': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'videos.comments.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -58,6 +60,7 @@ export type ScannedRoutes = {
     'admin.videos.index': { paramsTuple?: []; params?: {} }
   }
   POST: {
+    'language.update': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
@@ -72,6 +75,7 @@ export type ScannedRoutes = {
   }
   DELETE: {
     'profile.unfollow': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'videos.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'videos.unlike': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'videos.comments.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'commentId': ParamValue} }
   }

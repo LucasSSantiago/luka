@@ -11,14 +11,22 @@
         class="block aspect-video w-full rounded-2xl bg-black"
       >
         <source src="{{ playbackUrl }}" type="video/mp4" />
-        Seu navegador não oferece suporte à reprodução de vídeos.
+        {{ t('ui.playerFallback') }}
       </video>
 
       <h1 class="video-watch-title mt-4 wrap-anywhere font-bold text-[var(--color-text)]">
         {{ video.title }}
       </h1>
 
-      <div data-video-interactions>
+      <div
+        data-video-interactions
+        data-saving="{{ t('ui.saving') }}"
+        data-expired="{{ t('ui.sessionExpired') }}"
+        data-invalid="{{ t('ui.commentInvalid') }}"
+        data-error="{{ t('ui.interactionError', { status: 'STATUS' }) }}"
+        data-posted="{{ t('ui.commentPosted') }}"
+        data-deleted="{{ t('ui.commentDeleted') }}"
+      >
         <div data-interaction-content>
           @include('partials/video_interactions')
         </div>
@@ -28,7 +36,7 @@
 
     @if(moreVideos.length)
       <aside aria-labelledby="more-videos-title" class="flex min-w-0 flex-col gap-3">
-        <h2 id="more-videos-title" class="text-lg font-semibold text-[var(--color-text)]">Mais vídeos</h2>
+        <h2 id="more-videos-title" class="text-lg font-semibold text-[var(--color-text)]">{{ t('ui.moreVideos') }}</h2>
         @!videoGrid({ videos: moreVideos, compact: true })
       </aside>
     @end

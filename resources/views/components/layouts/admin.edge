@@ -8,8 +8,8 @@
 @let(disabledPageClasses =
   'h-12 min-w-28 cursor-default! rounded-xl! border-[var(--color-border)]! bg-[var(--color-surface)]! text-sm font-medium! text-[var(--color-text-muted)]! opacity-100!')
 @let(tabs = [
-  { resource: 'users', label: 'Usuários', route: 'admin.users.index' },
-  { resource: 'videos', label: 'Vídeos', route: 'admin.videos.index' },
+  { resource: 'users', label: t('ui.users'), route: 'admin.users.index' },
+  { resource: 'videos', label: t('ui.videos'), route: 'admin.videos.index' },
 ])
 @layouts.marketing()
   <section
@@ -28,7 +28,7 @@
       </p>
     </header>
 
-    <nav aria-label="Navegação administrativa" class="flex gap-4">
+    <nav aria-label="{{ t('ui.adminNav') }}" class="flex gap-4">
       @each(tab in tabs)
         @link({
           route: tab.route,
@@ -47,7 +47,7 @@
     @form({
       route: $props.get('route'),
       role: 'search',
-      'aria-label': `Buscar ${entity}`,
+      'aria-label': t('ui.searchEntity', { entity }),
       class: 'flex w-full max-w-[876px] flex-col gap-4 sm:flex-row',
     })
       <label for="{{ resource }}-search" class="sr-only">{{ $props.get('placeholder') }}</label>
@@ -61,7 +61,7 @@
         class: 'h-12! min-w-0 rounded-xl! border! font-normal sm:flex-1',
       })
       @!ui.button({
-        text: 'Buscar',
+        text: t('ui.searchButton'),
         type: 'submit',
         class: 'h-12 shrink-0 rounded-xl! text-sm font-medium! sm:w-30',
       })
@@ -69,7 +69,7 @@
 
     <div
       role="region"
-      aria-label="Tabela de {{ entity }}"
+      aria-label="{{ t('ui.tableEntity', { entity }) }}"
       tabindex="0"
       class="overflow-x-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]"
     >
@@ -80,30 +80,26 @@
       class="flex flex-col gap-4 text-sm text-[var(--color-text-muted)] sm:flex-row sm:items-center sm:justify-between"
     >
       <p role="status">
-        Mostrando
-        {{ firstRecord }}–{{ lastRecord }}
-        de
-        {{ records.total }}
-        {{ entity }}
+        {{ t('ui.results', { first: firstRecord, last: lastRecord, total: records.total, entity }) }}
       </p>
-      <nav aria-label="Paginação de {{ entity }}" class="flex gap-4">
+      <nav aria-label="{{ t('ui.paginationEntity', { entity }) }}" class="flex gap-4">
         @if(records.getPreviousPageUrl())
           @link({
             href: records.getPreviousPageUrl(),
             rel: 'prev',
             class: pageLinkClasses,
           })
-            Anterior
+            {{ t('ui.previous') }}
           @end
         @else
-          @!ui.button({ text: 'Anterior', disabled: true, class: disabledPageClasses })
+          @!ui.button({ text: t('ui.previous'), disabled: true, class: disabledPageClasses })
         @end
         @if(records.getNextPageUrl())
           @link({ href: records.getNextPageUrl(), rel: 'next', class: pageLinkClasses })
-            Próxima
+            {{ t('ui.next') }}
           @end
         @else
-          @!ui.button({ text: 'Próxima', disabled: true, class: disabledPageClasses })
+          @!ui.button({ text: t('ui.next'), disabled: true, class: disabledPageClasses })
         @end
       </nav>
     </div>

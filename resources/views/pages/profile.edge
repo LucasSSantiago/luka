@@ -1,5 +1,5 @@
 @layouts.app({
-  title: isOwnProfile ? 'Meu Perfil' : user.fullName,
+  title: isOwnProfile ? t('ui.myProfile') : user.fullName,
   navbar: { exploreRoute: 'home' },
 })
   <div
@@ -17,9 +17,15 @@
         : urlFor('profile.publicVideos', { id: user.id })
     }}"
     data-videos-error="{{ videosError ? 'true' : 'false' }}"
-    data-video-count="{{ videos.length }}"
+    data-video-count-label="{{ t('ui.publishedCount', { count: videos.length }) }}"
+    data-profile-saved="{{ t('ui.profileSaved') }}"
+    data-profile-save-error="{{ t('ui.profileSaveError') }}"
+    data-followed="{{ t('ui.followed', { name: user.fullName }) }}"
+    data-unfollowed="{{ t('ui.unfollowed', { name: user.fullName }) }}"
+    data-follow-error="{{ t('ui.followError') }}"
+    data-videos-unavailable="{{ t('ui.videosUnavailable') }}"
   >
-    @!profile.header({ user, videoCount: videos.length, isOwnProfile, following })
+    @!profile.header({ user, videoCount: videos.length, videosError, isOwnProfile, following })
 
     <section
       class="container profile-videos max-w-6xl pt-6 pb-18"
@@ -30,22 +36,20 @@
         id="profile-videos-title"
         class="mb-5 text-[length:var(--text-xl)] leading-[35px] font-bold"
       >
-        {{ isOwnProfile ? 'Meus vídeos publicados' : 'Vídeos publicados' }}
+        {{ isOwnProfile ? t('ui.myVideos') : t('ui.publishedVideos') }}
       </h2>
 
       <p class="hint" role="status" x-show="videosLoading" x-cloak>
-        {{ isOwnProfile ? 'Carregando seus vídeos…' : 'Carregando vídeos…' }}
+        {{ t('ui.loadingVideos') }}
       </p>
       <div class="profile-videos-error stack" x-show="videosError && !videosLoading" x-cloak>
         <p class="error" role="alert">
           {{
-            isOwnProfile
-              ? 'Não foi possível carregar seus vídeos. Tente novamente.'
-              : 'Não foi possível carregar os vídeos. Tente novamente.'
+            t('ui.loadVideosFailed')
           }}
         </p>
         @!ui.button({
-          text: 'Tentar novamente',
+          text: t('ui.retry'),
           class: 'button--secondary w-52',
           'x-on:click': 'reloadVideos()',
         })

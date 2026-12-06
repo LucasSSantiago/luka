@@ -1,10 +1,29 @@
 import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
+import { isSupportedLocale } from '#middleware/locale_middleware'
 const AdminUsersController = () => import('#controllers/admin/users_controller')
 const AdminVideosController = () => import('#controllers/admin/videos_controller')
 
 router.get('/', [controllers.Videos, 'index']).as('home')
+
+router
+  .post('/language', ({ request, response, session }) => {
+    const locale = request.input('locale')
+    if (!isSupportedLocale(locale)) return response.badRequest()
+
+    session.put('locale', locale)
+    const returnTo = request.input('returnTo')
+    const origin = 'https://luka.local'
+    const destination =
+      typeof returnTo === 'string' && returnTo.startsWith('/') ? URL.parse(returnTo, origin) : null
+    const path =
+      destination?.origin === origin && !destination.pathname.startsWith('//')
+        ? destination.pathname + destination.search
+        : '/'
+    return response.redirect().status(303).toPath(path)
+  })
+  .as('language.update')
 
 router
   .group(() => {
@@ -34,6 +53,7 @@ router
       .as('videos.uploads.complete')
 
     router.get('/videos/upload', [controllers.Videos, 'create']).as('videos.upload')
+    router.delete('/videos/:id', [controllers.Videos, 'destroy']).as('videos.destroy')
 
     router.post('/videos/:id/like', [controllers.Videos, 'like']).as('videos.like')
     router.delete('/videos/:id/like', [controllers.Videos, 'unlike']).as('videos.unlike')

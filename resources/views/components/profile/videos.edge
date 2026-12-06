@@ -11,10 +11,10 @@
     <p>
       {{
         isOwnProfile
-          ? 'Você ainda não publicou nenhum vídeo.'
-          : 'Este perfil ainda não publicou nenhum vídeo.'
+          ? t('ui.noOwnVideos')
+          : t('ui.noProfileVideos')
       }}
     </p>
-    <p class="hint">Os vídeos publicados aparecerão aqui.</p>
+    <p class="hint">{{ t('ui.publishedHere') }}</p>
   </div>
 @end

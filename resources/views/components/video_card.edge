@@ -33,6 +33,7 @@
       'publishedAt',
       'thumbnail',
       'compact',
+      'removableVideoId',
       'href',
       'route',
       'routeParams',
@@ -46,6 +47,9 @@
     })
     .toAttrs()
 }}>
+  @if($props.get('removableVideoId'))
+    @!videoCardActions({ videoId: $props.get('removableVideoId') })
+  @end
   <div class="relative aspect-video shrink-0 overflow-hidden {{ compact ? 'rounded-lg' : 'rounded-[20px]' }}">
     @if(thumbnail)
       <img
@@ -97,9 +101,11 @@
               @link({
                 route: 'profile.public',
                 routeParams: { id: $props.get('authorId') },
-                'aria-label': `Ver perfil de ${author}`,
+                'aria-label': t('ui.profileLink', { name: author }),
+                'data-profile-label': t('ui.profileLink', { name: 'PROFILE_NAME' }),
+                'data-author-name': author,
                 'x-bind:aria-label': $props.get('liveAuthor')
-                  ? "'Ver perfil de ' + $store.currentUser.fullName"
+                  ? "$el.dataset.profileLabel.replace('PROFILE_NAME', $store.currentUser.fullName ?? $el.dataset.authorName)"
                   : false,
                 class:
                   'relative z-10 inline-flex shrink-0 rounded-full transition-shadow hover:ring-2 hover:ring-[var(--color-primary)]',
@@ -126,7 +132,7 @@
         @end
         @if(publishedAt)
           <time datetime="{{ publishedAt.toISO() }}">
-            {{ publishedAt.toRelative({ locale: 'pt-BR' }) }}
+            {{ publishedAt.toRelative({ locale: i18n.locale }) }}
           </time>
         @end
       </div>

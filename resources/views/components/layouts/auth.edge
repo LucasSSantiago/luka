@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html
-  lang="en-us"
+  lang="{{ i18n.locale }}"
   data-theme="{{
     request.plainCookie('app_theme', {
       defaultValue: 'light',
@@ -11,7 +11,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AdonisJS — Starter Kit</title>
+    <title>Luka</title>
+    @include('partials/fonts')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('dumper')
   </head>
@@ -28,20 +29,18 @@
           @!themeToggle()
         </div>
 
-        <p class="auth__quote">Auth, kept intentionally minimal so you can build it your way.</p>
+        <p class="auth__quote">{{ t('ui.authQuote') }}</p>
 
         <div>
-          <div class="pitch__t">Looking for production-ready auth?</div>
+          <div class="pitch__t">{{ t('ui.authPitch') }}</div>
           <p class="pitch__p">
-            Check out Feature packs, production-ready full-stack components from the creator of AdonisJS.
+            {{ t('ui.authPitchText') }}
           </p>
           <a
             class="il pitch__a"
-            href="https://plus.adonisjs.com/feature-packs"
-            target="_blank"
-            rel="noreferrer"
+            href="{{ urlFor('home') }}"
           >
-            Explore Feature packs →
+            {{ t('ui.explore') }}
           </a>
         </div>
       </aside>

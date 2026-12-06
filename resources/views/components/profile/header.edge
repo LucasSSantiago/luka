@@ -2,7 +2,7 @@
 @let(isOwnProfile = $props.get('isOwnProfile', false))
 <header
   class="border-b border-[var(--color-border)]"
-  aria-label="{{ isOwnProfile ? 'Meu Perfil' : `Perfil de ${user.fullName}` }}"
+  aria-label="{{ isOwnProfile ? t('ui.myProfile') : t('ui.profileOf', { name: user.fullName }) }}"
 >
   <div
     class="profile-cover h-60 w-full bg-[url('/images/profile/cover-light.svg')] bg-cover bg-center dark:bg-[url('/images/profile/cover-dark.svg')] max-[600px]:h-40"
@@ -41,17 +41,16 @@
               'aria-hidden': 'true',
             })
             <span
-              x-text="videosError ? 'Vídeos indisponíveis' : videoCount + (videoCount === 1 ? ' vídeo publicado' : ' vídeos publicados')"
+              x-text="videosError ? videosUnavailable : videoCountLabel"
             >
-              {{ $props.get('videoCount') }}
-              vídeos publicados
+              {{ $props.get('videosError') ? t('ui.videosUnavailable') : t('ui.publishedCount', { count: $props.get('videoCount') }) }}
             </span>
           </p>
         </div>
         <div class="profile-actions w-full pt-1">
           @if(isOwnProfile)
             @!ui.button({
-              text: 'Editar perfil',
+              text: t('ui.editProfile'),
               class: 'w-full max-w-44',
               'x-ref': 'editButton',
               'x-on:click': 'openEditor()',
@@ -68,16 +67,19 @@
               'x-bind:aria-busy': 'followingBusy',
             })
               @!ui.button({
-                text: $props.get('following') ? 'Seguindo' : 'Seguir',
+                text: $props.get('following') ? t('ui.following') : t('ui.follow'),
                 type: 'submit',
                 class: 'profile-follow-button w-full max-w-44',
                 'x-bind:disabled': 'followingBusy',
                 'x-bind:aria-pressed': 'following',
-                'x-bind:title':
-                  "following ? 'Deixar de seguir' : 'Seguir este perfil'",
+                'data-follow': t('ui.follow'),
+                'data-following': t('ui.following'),
+                'data-unfollow': t('ui.unfollow'),
+                'data-follow-title': t('ui.followProfile'),
+                'data-saving': t('ui.saving'),
+                'x-bind:title': 'following ? $el.dataset.unfollow : $el.dataset.followTitle',
                 'x-bind:class': "{ 'button--secondary': following }",
-                'x-text':
-                  "followingBusy ? 'Salvando…' : (following ? 'Seguindo' : 'Seguir')",
+                'x-text': 'followingBusy ? $el.dataset.saving : (following ? $el.dataset.following : $el.dataset.follow)',
               })
             @end
 
@@ -91,7 +93,7 @@
             <span class="sr-only" role="status" x-text="followMessage"></span>
           @else
             @link({ route: 'session.create', class: 'button w-full max-w-44' })
-              Seguir
+              {{ t('ui.follow') }}
             @end
           @end
         </div>

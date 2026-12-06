@@ -1,10 +1,10 @@
 @layouts.marketing()
   <section class="mx-auto w-full max-w-[1344px] px-6 py-12">
-    <h1 class="mb-8 text-2xl font-bold">Práticas para você</h1>
+    <h1 class="mb-8 text-2xl font-bold">{{ t('ui.home') }}</h1>
     @if(videos.length)
       @!videoGrid({ videos })
     @else
-      <p class="text-[var(--color-text-muted)]">Nenhum vídeo publicado ainda.</p>
+      <p class="text-[var(--color-text-muted)]">{{ t('ui.noVideos') }}</p>
     @end
   </section>
 @end

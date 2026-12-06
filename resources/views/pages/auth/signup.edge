@@ -4,15 +4,16 @@
     encoded: false,
   }) === 'dark')
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="{{ isDarkTheme ? 'dark' : 'light' }}">
+<html lang="{{ i18n.locale }}" data-theme="{{ isDarkTheme ? 'dark' : 'light' }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cadastro - Luka</title>
+    <title>{{ t('ui.signUp') }} — Luka</title>
     @include('partials/fonts')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
   </head>
   <body>
+    <div class="absolute top-4 right-4 z-20">@!languageSwitch()</div>
     <main
       class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--color-page)] px-6 py-10"
     >
@@ -40,11 +41,11 @@
           />
 
           <h1 id="signup-title" class="text-2xl font-semibold text-[var(--color-text)]">
-            Comece seu momento de cuidado.
+            {{ t('ui.signupTitle') }}
           </h1>
 
           <p class="text-sm text-[var(--color-text-muted)]">
-            Crie sua conta e cuide de mente e corpo.
+            {{ t('ui.signupSubtitle') }}
           </p>
         </header>
 
@@ -56,31 +57,31 @@
           {{ csrfField() }}
           @ui.field({
             name: 'fullName',
-            label: 'Nome',
+            label: t('ui.fullName'),
           })
             @!ui.input({
               name: 'fullName',
               type: 'text',
-              placeholder: 'Nome completo',
+              placeholder: t('ui.fullNamePlaceholder'),
               autocomplete: 'name',
               required: true,
             })
           @end
           @ui.field({
             name: 'email',
-            label: 'E-mail',
+            label: t('ui.email'),
           })
             @!ui.input({
               name: 'email',
               type: 'email',
-              placeholder: 'voce@exemplo.com',
+              placeholder: t('ui.emailPlaceholder'),
               autocomplete: 'email',
               required: true,
             })
           @end
           @ui.field({
             name: 'password',
-            label: 'Senha',
+            label: t('ui.password'),
           })
             @!ui.input({
               name: 'password',
@@ -92,7 +93,7 @@
           @end
           @ui.field({
             name: 'passwordConfirmation',
-            label: 'Confirmar senha',
+            label: t('ui.confirmPassword'),
           })
             @!ui.input({
               name: 'passwordConfirmation',
@@ -104,23 +105,23 @@
           @end
           @!ui.checkbox({
             name: 'terms',
-            label: 'Li e aceito os termos de uso.',
+            label: t('ui.terms'),
             required: true,
           })
           @!ui.button({
-            text: 'Criar minha conta',
+            text: t('ui.createAccount'),
             type: 'submit',
             class: 'w-full',
           })
         </form>
 
         <p class="mt-6 text-center text-sm text-[var(--color-text-muted)]">
-          já tem uma conta?
+          {{ t('ui.hasAccount') }}
           <a
             href="{{ urlFor('session.create') }}"
             class="font-semibold text-[var(--color-primary)] hover:underline"
           >
-            Entrar
+            {{ t('ui.signIn') }}
           </a>
         </p>
       </section>

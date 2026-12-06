@@ -47,6 +47,7 @@ export default defineConfig({
     },
     () => import('@adonisjs/core/providers/vinejs_provider'),
     () => import('@adonisjs/core/providers/edge_provider'),
+    () => import('@adonisjs/i18n/i18n_provider'),
     () => import('@adonisjs/session/session_provider'),
     () => import('@adonisjs/vite/vite_provider'),
     () => import('@adonisjs/shield/shield_provider'),
@@ -110,6 +111,7 @@ export default defineConfig({
   |
   */
   metaFiles: [
+    { pattern: 'resources/lang/**/*.json', reloadServer: true },
     {
       pattern: 'resources/views/**/*.edge',
       reloadServer: false,

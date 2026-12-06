@@ -8,8 +8,10 @@
   class="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-transparent bg-[var(--color-page)] text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-border)] hover:text-[var(--color-text)] sm:size-10"
   data-initial-theme="{{ currentTheme }}"
   x-data="themeToggle"
-  aria-label="{{ currentTheme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro' }}"
-  x-bind:aria-label="theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'"
+  aria-label="{{ currentTheme === 'dark' ? t('ui.lightTheme') : t('ui.darkTheme') }}"
+  data-light-label="{{ t('ui.lightTheme') }}"
+  data-dark-label="{{ t('ui.darkTheme') }}"
+  x-bind:aria-label="theme === 'dark' ? $el.dataset.lightLabel : $el.dataset.darkLabel"
   x-bind:aria-pressed="theme === 'dark'"
   x-on:click="toggle"
 >

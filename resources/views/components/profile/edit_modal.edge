@@ -16,10 +16,10 @@
   >
     {{ csrfField() }}
     <div class="flex flex-col gap-2">
-      <h2 id="edit-profile-title" class="text-[28px] leading-[1.2] font-bold">Editar perfil</h2>
-      <p id="edit-profile-description" class="hint">Altere o nome exibido no seu perfil.</p>
+      <h2 id="edit-profile-title" class="text-[28px] leading-[1.2] font-bold">{{ t('ui.editProfile') }}</h2>
+      <p id="edit-profile-description" class="hint">{{ t('ui.changeName') }}</p>
     </div>
-    @ui.field({ name: 'profile-name', label: 'Nome' })
+    @ui.field({ name: 'profile-name', label: t('ui.fullName') })
       @!ui.input({
         id: 'profile-name',
         name: 'fullName',
@@ -35,7 +35,7 @@
         'x-bind:aria-invalid': 'nameInvalid',
         'aria-describedby': 'profile-name-error',
       })
-      <p id="profile-name-error" class="error" x-show="nameInvalid" x-cloak>Informe seu nome.</p>
+      <p id="profile-name-error" class="error" x-show="nameInvalid" x-cloak>{{ t('ui.enterName') }}</p>
     @end
     @alert.root({
       variant: 'destructive',
@@ -51,16 +51,18 @@
       class="flex gap-4 [&_.button]:min-w-0 [&_.button]:flex-1 max-[600px]:flex-col max-[600px]:[&_.button]:w-full max-[600px]:[&_.button]:flex-auto"
     >
       @!ui.button({
-        text: 'Cancelar',
+        text: t('ui.cancel'),
         class: 'button--secondary',
         'x-on:click': 'closeEditor()',
         'x-bind:disabled': 'saving',
       })
       @!ui.button({
-        text: 'Salvar alterações',
+        text: t('ui.saveChanges'),
         type: 'submit',
         'x-bind:disabled': '!canSave',
-        'x-text': "saving ? 'Salvando…' : 'Salvar alterações'",
+        'data-save': t('ui.saveChanges'),
+        'data-saving': t('ui.saving'),
+        'x-text': 'saving ? $el.dataset.saving : $el.dataset.save',
       })
     </div>
   </form>

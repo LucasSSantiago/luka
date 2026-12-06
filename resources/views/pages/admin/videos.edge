@@ -1,7 +1,7 @@
 @let(statusLabels = {
-  ready: 'Publicado',
-  pending: 'Envio pendente',
-  failed: 'Falha no envio',
+  ready: t('ui.published'),
+  pending: t('ui.pending'),
+  failed: t('ui.failed'),
 })
 @let(statusClasses = {
   ready: 'bg-[var(--color-success)]/10 text-[var(--color-success)]',
@@ -9,33 +9,33 @@
   failed: 'bg-[var(--color-danger)]/10 text-[var(--color-danger)]',
 })
 @layouts.admin({
-  title: 'Vídeos da plataforma',
+  title: t('ui.videosTitle'),
   description:
-    'Consulte os vídeos enviados, seus autores e o status de publicação.',
+    t('ui.videosDesc'),
   resource: 'videos',
-  entity: 'vídeos',
+  entity: t('ui.videos').toLocaleLowerCase(i18n.locale),
   records: videos,
   route: 'admin.videos.index',
   search,
-  placeholder: 'Buscar por título ou autor',
+  placeholder: t('ui.videosSearch'),
 })
   <table
     class="w-full min-w-[900px] table-fixed border-collapse text-left text-sm leading-5 text-[var(--color-text)]"
   >
-    <caption class="sr-only">Vídeos enviados à plataforma Luka</caption>
+    <caption class="sr-only">{{ t('ui.videosCaption') }}</caption>
     <thead class="bg-[var(--color-page)] text-xs leading-[17px] text-[var(--color-text-muted)]">
       <tr class="[&>th]:px-6 [&>th]:py-6 [&>th]:font-medium">
-        <th scope="col" class="w-[36%]">Título</th>
-        <th scope="col" class="w-[28%]">Autor</th>
-        <th scope="col" class="w-[20%]">Status</th>
-        <th scope="col" class="w-[16%]">Envio</th>
+        <th scope="col" class="w-[36%]">{{ t('ui.videoTitle') }}</th>
+        <th scope="col" class="w-[28%]">{{ t('ui.author') }}</th>
+        <th scope="col" class="w-[20%]">{{ t('ui.status') }}</th>
+        <th scope="col" class="w-[16%]">{{ t('ui.uploadDate') }}</th>
       </tr>
     </thead>
     <tbody>
       @each(video in videos.all())
         <tr class="[&>td]:px-6 [&>td]:py-6">
           <td class="wrap-anywhere font-medium">{{ video.title }}</td>
-          <td class="wrap-anywhere">{{ video.user.fullName || 'Sem nome' }}</td>
+          <td class="wrap-anywhere">{{ video.user.fullName || t('ui.unnamed') }}</td>
           <td>
             <span
               class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{
@@ -43,12 +43,12 @@
                 'bg-[var(--color-page)] text-[var(--color-text-muted)]'
               }}"
             >
-              {{ statusLabels[video.status] || 'Indisponível' }}
+              {{ statusLabels[video.status] || t('ui.unavailable') }}
             </span>
           </td>
           <td>
             <time datetime="{{ video.createdAt.toISODate() }}">
-              {{ video.createdAt.toFormat('dd/MM/yyyy') }}
+              {{ video.createdAt.setLocale(i18n.locale).toLocaleString() }}
             </time>
           </td>
         </tr>
@@ -57,8 +57,8 @@
           <td colspan="4" class="px-6 py-12 text-center text-[var(--color-text-muted)]">
             {{
               search
-                ? 'Nenhum vídeo encontrado para esta busca.'
-                : 'Nenhum vídeo nesta página.'
+                ? t('ui.videosNoSearch')
+                : t('ui.videosEmpty')
             }}
           </td>
         </tr>

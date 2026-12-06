@@ -6,7 +6,8 @@ export default function userProfile() {
     saving: false,
     error: '',
     success: '',
-    videoCount: 0,
+    videoCountLabel: '',
+    videosUnavailable: '',
     videosError: false,
     videosLoading: false,
     previousOverflow: '',
@@ -30,7 +31,8 @@ export default function userProfile() {
       this.draftName = this.profileName
       this.following = this.$el.dataset.following === 'true'
       this.followUrl = this.$el.dataset.followUrl
-      this.videoCount = Number(this.$el.dataset.videoCount)
+      this.videoCountLabel = this.$el.dataset.videoCountLabel
+      this.videosUnavailable = this.$el.dataset.videosUnavailable
       this.videosError = this.$el.dataset.videosError === 'true'
       this.updateUrl = this.$el.dataset.updateUrl
       this.videosUrl = this.$el.dataset.videosUrl
@@ -106,10 +108,10 @@ export default function userProfile() {
         this.$store.currentUser.fullName = user.fullName
         this.$store.currentUser.initials = user.initials
         this.profileName = user.fullName
-        this.success = 'Perfil atualizado com sucesso!'
+        this.success = this.$el.dataset.profileSaved
         this.$refs.dialog.close()
       } catch (error) {
-        this.error = error instanceof Error ? error.message : 'Não foi possível salvar seu perfil.'
+        this.error = error instanceof Error ? error.message : this.$el.dataset.profileSaveError
       } finally {
         this.saving = false
       }
@@ -128,12 +130,10 @@ export default function userProfile() {
           this.following ? 'DELETE' : 'POST'
         )
         this.following = result.following
-        this.followMessage = this.following
-          ? `Você está seguindo ${this.profileName}.`
-          : `Você deixou de seguir ${this.profileName}.`
+        this.followMessage = this.following ? this.$el.dataset.followed : this.$el.dataset.unfollowed
       } catch (error) {
         this.followError =
-          error instanceof Error ? error.message : 'Não foi possível atualizar este perfil.'
+          error instanceof Error ? error.message : this.$el.dataset.followError
       } finally {
         this.followingBusy = false
       }
@@ -146,7 +146,7 @@ export default function userProfile() {
         const result = await requestJson(this.videosUrl, undefined, '', 'GET')
         // The authenticated endpoint renders escaped Edge components, like the initial page.
         this.$refs.videosContent.innerHTML = result.html
-        this.videoCount = result.count
+        this.videoCountLabel = result.countLabel
         this.videosError = false
       } catch {
         this.videosError = true
