@@ -22,7 +22,8 @@ const authConfig = defineConfig({
        * Whether to use "remember me" tokens for persistent authentication.
        * When enabled, users can stay logged in across browser sessions.
        */
-      useRememberMeTokens: false,
+      useRememberMeTokens: true,
+      rememberMeTokensAge: '30d',
 
       /**
        * User provider configuration.

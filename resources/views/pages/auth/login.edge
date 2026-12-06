@@ -2,8 +2,7 @@
   request.plainCookie('app_theme', { defaultValue: 'light', encoded: false }) === 'dark')
 @let(loginError = flashMessages.get('error'))
 @let(loginErrorMessages = {
-  'Invalid user credentials':
-    t('ui.badCredentials'),
+  'Invalid user credentials': t('ui.badCredentials'),
   'Invalid or expired CSRF token': t('ui.sessionExpired'),
 })
 @let(loginThemeClasses = isDarkTheme
@@ -19,7 +18,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
   </head>
   <body>
-    <div class="absolute top-4 right-4 z-20">@!languageSwitch()</div>
+    <div class="absolute top-4 right-4 z-20">
+      @!languageSwitch()
+    </div>
     <main
       class="relative isolate grid min-h-svh place-items-center overflow-hidden bg-[var(--color-page)] px-6 py-26 text-[var(--color-text)] max-[600px]:px-5 max-[600px]:pt-24 max-[600px]:pb-10 {{ loginThemeClasses }}"
     >
@@ -139,7 +140,6 @@
               </div>
             @end
           </div>
-          {{-- O guard atual não usa remember-me e ainda não existe rota de recuperação. --}}
           <div
             class="group relative mt-5 flex flex-wrap items-center gap-3.5 [&>div>div]:items-center [&>div>div]:gap-3 [&_label]:cursor-pointer [&_label]:text-xs [&_label]:leading-5 [&_label]:text-[var(--color-text-muted)]"
           >
@@ -149,7 +149,8 @@
               disabled: false,
               class:
                 'm-0 size-5! cursor-pointer! appearance-none rounded-[7px] border border-[var(--color-border)] bg-[var(--color-surface)] opacity-100! checked:border-[var(--color-primary)] checked:bg-[var(--color-primary)]',
-              'aria-describedby': 'login-session-help',
+              checked: !!old('rememberMe', false),
+              'aria-describedby': 'login-remember-help',
             })
             <span
               aria-hidden="true"
@@ -165,9 +166,8 @@
             >
               {{ t('ui.forgotPassword') }}
             </button>
-            <span id="login-session-help" class="sr-only">
-              {{ t('ui.loginHelp') }}
-            </span>
+            <span id="login-remember-help" class="sr-only">{{ t('ui.rememberHelp') }}</span>
+            <span id="login-session-help" class="sr-only">{{ t('ui.loginHelp') }}</span>
           </div>
           @!ui.button({
             text: t('ui.signIn'),

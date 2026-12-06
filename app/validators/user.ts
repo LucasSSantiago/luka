@@ -11,6 +11,7 @@ export const signupValidator = vine.create({
 export const loginValidator = vine.create({
   email: vine.string().email().trim().maxLength(254),
   password: vine.string(),
+  rememberMe: vine.boolean().optional(),
 })
 
 export const updateProfileValidator = vine.create({

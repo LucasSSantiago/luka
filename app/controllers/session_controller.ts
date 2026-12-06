@@ -19,10 +19,10 @@ export default class SessionController {
    * Authenticate user credentials and create a new session
    */
   async store({ request, auth, response }: HttpContext) {
-    const { email, password } = await request.validateUsing(loginValidator)
+    const { email, password, rememberMe } = await request.validateUsing(loginValidator)
     const user = await User.verifyCredentials(email, password)
 
-    await auth.use('web').login(user)
+    await auth.use('web').login(user, rememberMe ?? false)
     response.redirect().toRoute('home')
   }
 

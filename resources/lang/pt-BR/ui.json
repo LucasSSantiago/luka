@@ -87,7 +87,7 @@
   "newHere": "Ainda não tem conta?",
   "register": "Cadastre-se",
   "badCredentials": "E-mail ou senha incorretos. Confira seus dados e tente novamente.",
-  "loginHelp": "Lembrar de mim e recuperação de senha ainda não estão disponíveis.",
+  "loginHelp": "A recuperação de senha ainda não está disponível.",
   "about": "Sobre",
   "contact": "Fale conosco",
   "conditions": "Termos e condições",
@@ -175,5 +175,6 @@
   "authQuote": "Um espaço para cuidar de você.",
   "authPitch": "Cuide da mente e do corpo",
   "authPitchText": "Encontre práticas de bem-estar no Luka.",
-  "searchResults": "Resultados para “{search}”"
+  "searchResults": "Resultados para “{search}”",
+  "rememberHelp": "Mantenha sua conta conectada por até 30 dias neste dispositivo."
 }

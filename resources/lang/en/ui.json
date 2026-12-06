@@ -87,7 +87,7 @@
   "newHere": "New here?",
   "register": "Sign up",
   "badCredentials": "Incorrect email or password. Check your details and try again.",
-  "loginHelp": "Remember me and password recovery are coming soon.",
+  "loginHelp": "Password recovery is not available yet.",
   "about": "About",
   "contact": "Contact us",
   "conditions": "Terms and conditions",
@@ -175,5 +175,6 @@
   "authQuote": "A space to take care of yourself.",
   "authPitch": "Care for your mind and body",
   "authPitchText": "Find wellness practices on Luka.",
-  "searchResults": "Results for “{search}”"
+  "searchResults": "Results for “{search}”",
+  "rememberHelp": "Stay signed in for up to 30 days on this device."
 }
