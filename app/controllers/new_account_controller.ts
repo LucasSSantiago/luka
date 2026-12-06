@@ -7,10 +7,11 @@ export default class NewAccountController {
     return view.render('pages/auth/signup')
   }
 
-  async store({ request, response }: HttpContext) {
+  async store({ request, auth, response }: HttpContext) {
     const { fullName, email, password } = await request.validateUsing(signupValidator)
-    await User.create({ fullName, email, password })
+    const user = await User.create({ fullName, email, password })
 
-    response.redirect().toRoute('home')
+    await auth.use('web').login(user)
+    return response.redirect().toRoute('home')
   }
 }
