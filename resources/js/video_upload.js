@@ -1,5 +1,25 @@
 import { requestJson } from './http.js'
 
+function getFileError(file, labels) {
+  if (!file || !file.name.toLowerCase().endsWith('.mp4')) return labels.selectMp4
+  if (file.size <= 0 || file.size > 250_000_000) return labels.fileSize
+  return ''
+}
+
+function formatFileSize(size) {
+  const [value, unit] =
+    size >= 1_000_000
+      ? [size / 1_000_000, 'megabyte']
+      : size >= 1000
+        ? [size / 1000, 'kilobyte']
+        : [size, 'byte']
+  return new Intl.NumberFormat(document.documentElement.lang, {
+    style: 'unit',
+    unit,
+    maximumFractionDigits: 1,
+  }).format(value)
+}
+
 function uploadFile(url, file, labels, onProgress) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
@@ -50,34 +70,85 @@ export default function initVideoUpload() {
   const progress = form.querySelector('#upload-progress')
   const progressContainer = form.querySelector('#upload-progress-container')
   const csrfToken = form.querySelector('input[name="_csrf"]').value
+  const fileInput = form.elements.namedItem('videoFile')
+  const chooseButton = form.querySelector('#choose-video-button')
+  const picker = form.querySelector('#video-picker')
+  const selectedVideo = form.querySelector('#selected-video')
+  const fileName = form.querySelector('#selected-video-name')
+  const fileSize = form.querySelector('#selected-video-size')
+  const uploadIcon = form.querySelector('#video-picker-upload-icon')
+  const fileIcon = form.querySelector('#video-picker-file-icon')
+  const submitLabel = button.textContent.trim()
+  const controls = [
+    fileInput,
+    chooseButton,
+    button,
+    form.elements.namedItem('title'),
+    form.elements.namedItem('description'),
+  ]
 
   let busy = false
   let completed = false
+
+  function setMessage(value, tone = 'info') {
+    message.textContent = value
+    message.hidden = !value
+    message.dataset.tone = tone
+    message.setAttribute('role', tone === 'error' ? 'alert' : 'status')
+    message.setAttribute('aria-live', tone === 'error' ? 'assertive' : 'polite')
+  }
+
+  function showFileError(error) {
+    picker.dataset.invalid = String(Boolean(error))
+    fileInput.setAttribute('aria-invalid', String(Boolean(error)))
+    setMessage(error, error ? 'error' : 'info')
+  }
+
+  chooseButton.addEventListener('click', () => fileInput.click())
+  picker.addEventListener('click', (event) => {
+    if (event.target.closest('button, input, label') || chooseButton.disabled) return
+    chooseButton.focus()
+  })
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0]
+    const error = file ? getFileError(file, labels) : ''
+    selectedVideo.hidden = !file
+    fileName.textContent = file?.name || ''
+    fileSize.textContent = file ? formatFileSize(file.size) : ''
+    chooseButton.textContent = file ? labels.changeVideo : labels.chooseVideo
+    uploadIcon.hidden = Boolean(file)
+    fileIcon.hidden = !file
+    picker.dataset.selected = String(Boolean(file) && !error)
+    progressContainer.hidden = true
+    progress.value = 0
+    showFileError(error)
+  })
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
 
     if (busy || completed) return
 
+    const file = fileInput.files[0]
+    const fileError = getFileError(file, labels)
+    if (fileError) {
+      showFileError(fileError)
+      chooseButton.focus()
+      return
+    }
+
     busy = true
-    button.disabled = true
+    controls.forEach((control) => {
+      control.disabled = true
+    })
+    button.textContent = labels.uploading
     form.setAttribute('aria-busy', 'true')
     progress.value = 0
     progressContainer.hidden = true
-    message.textContent = ''
+    setMessage('')
 
     try {
-      const file = form.elements.namedItem('videoFile').files[0]
-
-      if (!file || !file.name.toLowerCase().endsWith('.mp4')) {
-        throw new Error(labels.selectMp4)
-      }
-
-      if (file.size <= 0 || file.size > 250_000_000) {
-        throw new Error(labels.fileSize)
-      }
-
-      message.textContent = labels.authorizeUpload
+      setMessage(labels.authorizeUpload)
 
       const authorization = await requestJson(
         form.action,
@@ -92,14 +163,14 @@ export default function initVideoUpload() {
       )
 
       progressContainer.hidden = false
-      message.textContent = labels.uploading
+      setMessage(labels.uploading)
 
       await uploadFile(authorization.uploadUrl, file, labels, (percentage) => {
         progress.value = percentage
-        message.textContent = labels.uploadPercent.replace('PERCENT', String(percentage))
+        setMessage(labels.uploadPercent.replace('PERCENT', String(percentage)))
       })
 
-      message.textContent = labels.confirmingUpload
+      setMessage(labels.confirmingUpload)
 
       const completeUrl = form.dataset.completeUrl.replace(
         'VIDEO_ID',
@@ -114,15 +185,18 @@ export default function initVideoUpload() {
 
       completed = true
       progress.value = 100
-      message.textContent = labels.uploaded
+      setMessage(labels.uploaded, 'success')
       window.location.assign(
         form.dataset.watchUrl.replace('VIDEO_ID', encodeURIComponent(authorization.videoId))
       )
     } catch (error) {
-      message.textContent = error instanceof Error ? error.message : labels.uploadError
+      setMessage(error instanceof Error ? error.message : labels.uploadError, 'error')
     } finally {
       busy = false
-      button.disabled = completed
+      controls.forEach((control) => {
+        control.disabled = completed
+      })
+      button.textContent = submitLabel
       form.setAttribute('aria-busy', 'false')
     }
   })
