@@ -4,6 +4,7 @@ import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 import { randomUUID } from 'node:crypto'
 import Video from '#models/video'
+import app from '@adonisjs/core/services/app'
 
 export default class VideosController {
   private readonly storage = new AzureBlobService()
@@ -260,6 +261,27 @@ export default class VideosController {
     response.header('Referrer-Policy', 'no-referrer')
 
     return view.render('pages/videos/show', { ...interactions, playbackUrl, moreVideos })
+  }
+
+  async recordView({ params, request, response, i18n }: HttpContext) {
+    const video = await Video.published().where('id', params.id).firstOrFail()
+    const cookieName = `video_view_v2_${video.id}`
+    if (request.cookie(cookieName) !== '1') {
+      await Video.published().where('id', video.id).increment('viewsCount', 1)
+      response.cookie(cookieName, '1', {
+        maxAge: '5m',
+        httpOnly: true,
+        secure: app.inProduction,
+        sameSite: 'lax',
+        path: '/',
+      })
+    }
+    await video.refresh()
+    response.header('Cache-Control', 'no-store')
+    return response.ok({
+      count: video.viewsCount,
+      label: i18n.t('ui.viewsCount', { count: video.viewsCount }),
+    })
   }
 
   async index({ request, view }: HttpContext) {

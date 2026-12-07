@@ -194,5 +194,6 @@
   "saveImage": "Salvar imagem",
   "removeImage": "Remover imagem",
   "savingThumbnail": "Salvando thumbnail…",
-  "close": "Fechar"
+  "close": "Fechar",
+  "viewsCount": "{count, plural, one {# visualização} other {# visualizações}}"
 }

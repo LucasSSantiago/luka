@@ -104,6 +104,8 @@ router
 router.get('/perfil/:id', [controllers.Profile, 'publicProfile']).as('profile.public')
 router.get('/perfil/:id/videos', [controllers.Profile, 'publicVideos']).as('profile.publicVideos')
 
+router.post('/videos/:id/views', [controllers.Videos, 'recordView']).as('videos.views')
+
 router.get('/videos/:id/watch', [controllers.Videos, 'show']).as('videos.show')
 
 router

@@ -61,7 +61,7 @@
       },
       "cookies": {
         "title": "Cookies and preferences",
-        "body": "Luka uses cookies to maintain sessions and protect forms. Your chosen language is kept in the session, and your theme preference is saved in the browser. Selecting “Remember me” enables a persistent cookie to restore authentication for up to 30 days. Signing out revokes that access; blocking cookies may prevent sign-in."
+        "body": "Luka uses cookies to maintain sessions and protect forms. Your chosen language is kept in the session, and your theme preference is saved in the browser. Selecting “Remember me” enables a persistent cookie to restore authentication for up to 30 days. Signing out revokes that access; blocking cookies may prevent sign-in. A signed cookie for each video prevents repeated view counts in the same browser for 5 minutes."
       },
       "storage": {
         "title": "Storage and infrastructure",

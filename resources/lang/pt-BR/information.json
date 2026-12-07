@@ -61,7 +61,7 @@
       },
       "cookies": {
         "title": "Cookies e preferências",
-        "body": "O Luka utiliza cookies para manter a sessão e proteger os formulários. O idioma escolhido é mantido na sessão, e a preferência de tema é salva no navegador. Se você marcar “Lembrar de mim”, um cookie persistente poderá restaurar sua autenticação por até 30 dias. Sair da conta revoga esse acesso; bloquear cookies pode impedir o login."
+        "body": "O Luka utiliza cookies para manter a sessão e proteger os formulários. O idioma escolhido é mantido na sessão, e a preferência de tema é salva no navegador. Se você marcar “Lembrar de mim”, um cookie persistente poderá restaurar sua autenticação por até 30 dias. Sair da conta revoga esse acesso; bloquear cookies pode impedir o login. Um cookie assinado por vídeo evita repetir a contagem de visualizações no mesmo navegador durante 5 minutos."
       },
       "storage": {
         "title": "Armazenamento e infraestrutura",

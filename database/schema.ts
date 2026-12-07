@@ -83,7 +83,7 @@ export class VideoLikeSchema extends BaseModel {
 }
 
 export class VideoSchema extends BaseModel {
-  static $columns = ['blobName', 'contentType', 'createdAt', 'description', 'id', 'originalFilename', 'sizeBytes', 'status', 'thumbnailBlobName', 'title', 'updatedAt', 'userId'] as const
+  static $columns = ['blobName', 'contentType', 'createdAt', 'description', 'id', 'originalFilename', 'sizeBytes', 'status', 'thumbnailBlobName', 'title', 'updatedAt', 'userId', 'viewsCount'] as const
   $columns = VideoSchema.$columns
   @column()
   declare blobName: string
@@ -109,4 +109,6 @@ export class VideoSchema extends BaseModel {
   declare updatedAt: DateTime
   @column()
   declare userId: number
+  @column()
+  declare viewsCount: number
 }

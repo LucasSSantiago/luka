@@ -10,6 +10,8 @@
   >
     <div class="min-w-0">
       <video
+        data-view-url="{{ urlFor('videos.views', { id: video.id }) }}"
+        data-view-csrf="{{ csrfToken }}"
         data-thumbnail-video="{{ video.id }}"
         poster="{{ video.thumbnailUrl || '' }}"
         controls
@@ -25,6 +27,10 @@
       <h1 class="video-watch-title mt-4 wrap-anywhere font-bold text-[var(--color-text)]">
         {{ video.title }}
       </h1>
+
+      <p data-view-count class="mt-2 text-sm text-[var(--color-text-muted)]">
+        {{ t('ui.viewsCount', { count: video.viewsCount }) }}
+      </p>
 
       <div
         data-video-interactions

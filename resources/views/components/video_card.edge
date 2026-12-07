@@ -27,6 +27,7 @@
     .except([
       'title',
       'videoId',
+      'viewsCount',
       'authorAvatar',
       'category',
       'duration',
@@ -96,6 +97,7 @@
         <span class="line-clamp-2 wrap-anywhere">{{ title }}</span>
       @end
     </h3>
+    <p class="text-xs text-[var(--color-text-muted)]">{{ t('ui.viewsCount', { count: $props.get('viewsCount', 0) }) }}</p>
     @if(author || publishedAt)
       <div
         class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-[18px] font-medium {{ compact ? 'text-[var(--color-text-muted)]' : 'text-[#71677f] dark:text-[#c2bbd5]' }}"

@@ -36,6 +36,7 @@ export type ScannedRoutes = {
     'videos.comments.destroy': { paramsTuple: [ParamValue,ParamValue]; params: {'id': ParamValue,'commentId': ParamValue} }
     'profile.public': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'profile.publicVideos': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'videos.views': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'videos.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'admin.users.index': { paramsTuple?: []; params?: {} }
     'admin.videos.index': { paramsTuple?: []; params?: {} }
@@ -90,6 +91,7 @@ export type ScannedRoutes = {
     'videos.uploads.complete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'videos.like': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'videos.comments.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'videos.views': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   DELETE: {
     'images.avatar.remove': { paramsTuple?: []; params?: {} }
