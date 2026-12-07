@@ -1,22 +1,14 @@
-{{-- Cada destino pode ser conectado quando sua rota estiver disponível. --}}
 @let(publishRoute = $props.get('publishRoute', 'videos.upload'))
 <header
   class="sticky top-0 z-30 shrink-0 border-b border-[var(--color-border)] bg-[var(--color-surface)]"
 >
   <div
-    class="grid w-full grid-cols-[auto_1fr] items-center gap-x-2 gap-y-3 px-4 py-4 sm:gap-x-6 sm:px-6 md:grid-cols-[auto_1fr_auto] lg:grid-cols-[auto_auto_minmax(200px,1fr)_auto] lg:gap-x-8"
+    class="grid w-full grid-cols-[auto_1fr] items-center gap-x-2 gap-y-3 px-4 py-4 sm:gap-x-6 sm:px-6 lg:grid-cols-[auto_minmax(200px,1fr)_auto] lg:gap-x-8"
   >
     @!logo({ size: 36, class: '[&_img]:h-8 [&_img]:w-auto sm:[&_img]:h-9' })
 
-    <nav
-      aria-label="{{ t('ui.nav') }}"
-      class="col-span-2 row-start-3 flex items-center gap-1 border-t border-[var(--color-border)] pt-3 md:col-span-1 md:col-start-2 md:row-start-1 md:ml-2 md:translate-y-1 md:border-0 md:pt-0 lg:ml-0"
-    >
-      @!navbar.item({ label: t('ui.explore'), route: $props.get('exploreRoute') })
-    </nav>
-
     <div
-      class="col-span-2 row-start-2 min-w-0 md:col-span-3 md:col-start-1 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:w-full lg:max-w-[520px] lg:justify-self-center"
+      class="col-span-2 row-start-2 min-w-0 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:w-full lg:max-w-[520px] lg:justify-self-center"
     >
       @!navbar.search({
         route: $props.get('searchRoute', 'home'),
@@ -25,7 +17,7 @@
     </div>
 
     <div
-      class="col-start-2 row-start-1 flex items-center justify-self-end gap-1 sm:gap-3 md:col-start-3 lg:col-start-4"
+      class="col-start-2 row-start-1 flex items-center justify-self-end gap-1 sm:gap-3 lg:col-start-3"
     >
       @!languageSwitch()
       @!themeToggle()
