@@ -13,9 +13,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
   </head>
   <body>
-    <div class="absolute top-4 right-4 z-20">@!languageSwitch()</div>
+    <div class="absolute top-4 right-4 z-20">
+      @!languageSwitch()
+    </div>
     <main
-      class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--color-page)] px-6 py-10"
+      class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--color-page)] px-6 py-26 max-[600px]:px-5 max-[600px]:pt-24 max-[600px]:pb-10"
     >
       <div
         aria-hidden="true"
@@ -27,6 +29,13 @@
         class="pointer-events-none absolute -bottom-48 -right-48 size-[36rem] rounded-full bg-[var(--color-accent)] opacity-40"
       ></div>
 
+      <a
+        href="{{ urlFor('home') }}"
+        class="absolute top-[46px] left-16 inline-flex items-center gap-2 text-sm leading-6 text-[var(--color-text-muted)] hover:text-[var(--color-primary)] max-[600px]:top-7 max-[600px]:left-6"
+      >
+        @svg('lucide:arrow-left', { width: 20, height: 20, 'aria-hidden': 'true' })
+        <span>{{ t('ui.backHome') }}</span>
+      </a>
       <section
         class="relative z-10 w-full max-w-md rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface)] p-8 shadow-[var(--shadow-soft)]"
         aria-labelledby="signup-title"
@@ -44,9 +53,7 @@
             {{ t('ui.signupTitle') }}
           </h1>
 
-          <p class="text-sm text-[var(--color-text-muted)]">
-            {{ t('ui.signupSubtitle') }}
-          </p>
+          <p class="text-sm text-[var(--color-text-muted)]">{{ t('ui.signupSubtitle') }}</p>
         </header>
 
         <form
