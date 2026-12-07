@@ -53,7 +53,7 @@
     "sections": {
       "data": {
         "title": "Dados utilizados",
-        "body": "O cadastro utiliza nome, e-mail e senha. A senha é armazenada na forma de hash, sem ser salva em texto aberto. Também são registrados os vídeos e seus metadados, comentários, curtidas e relações entre usuários necessárias às funcionalidades da plataforma."
+        "body": "O cadastro utiliza nome, e-mail e senha. A senha é armazenada na forma de hash, sem ser salva em texto aberto. Também são registrados as fotos de perfil, thumbnails, os vídeos e seus metadados, comentários, curtidas e relações entre usuários necessárias às funcionalidades da plataforma."
       },
       "purpose": {
         "title": "Como os dados são usados",
@@ -65,7 +65,7 @@
       },
       "storage": {
         "title": "Armazenamento e infraestrutura",
-        "body": "As informações da aplicação são armazenadas no banco de dados do projeto. Os arquivos de vídeo são enviados ao Azure Blob Storage, serviço da Microsoft utilizado para armazenar e disponibilizar os vídeos. O acesso técnico aos dados deve se limitar às pessoas responsáveis pelo desenvolvimento e pela operação do projeto."
+        "body": "As informações da aplicação são armazenadas no banco de dados do projeto. Os arquivos de vídeo e imagem são enviados ao Azure Blob Storage, serviço da Microsoft utilizado para armazenar e disponibilizar esses arquivos. O acesso técnico aos dados deve se limitar às pessoas responsáveis pelo desenvolvimento e pela operação do projeto."
       },
       "control": {
         "title": "Controle dos seus dados",

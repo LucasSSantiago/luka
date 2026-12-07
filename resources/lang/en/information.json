@@ -53,7 +53,7 @@
     "sections": {
       "data": {
         "title": "Data used",
-        "body": "Registration uses your name, email and password. Passwords are stored as hashes rather than plain text. The platform also records videos and their metadata, comments, likes and relationships between users needed for its features."
+        "body": "Registration uses your name, email and password. Passwords are stored as hashes rather than plain text. The platform also records profile photos, thumbnails, videos and their metadata, comments, likes and relationships between users needed for its features."
       },
       "purpose": {
         "title": "How data is used",
@@ -65,7 +65,7 @@
       },
       "storage": {
         "title": "Storage and infrastructure",
-        "body": "Application information is stored in the project database. Video files are uploaded to Azure Blob Storage, a Microsoft service used to store and serve videos. Technical access to data should be limited to the people responsible for developing and operating the project."
+        "body": "Application information is stored in the project database. Video and image files are uploaded to Azure Blob Storage, a Microsoft service used to store and serve these files. Technical access to data should be limited to the people responsible for developing and operating the project."
       },
       "control": {
         "title": "Control over your data",

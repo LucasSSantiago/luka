@@ -1,3 +1,4 @@
+import { uploadImage, validateImage } from './image_upload.js'
 import { requestJson } from './http.js'
 
 function getFileError(file, labels) {
@@ -85,10 +86,12 @@ export default function initVideoUpload() {
     button,
     form.elements.namedItem('title'),
     form.elements.namedItem('description'),
+    form.elements.namedItem('thumbnail'),
   ]
 
   let busy = false
   let completed = false
+  let uploadedVideo = null
 
   function setMessage(value, tone = 'info') {
     message.textContent = value
@@ -137,6 +140,16 @@ export default function initVideoUpload() {
       return
     }
 
+    const thumbnail = form.elements.namedItem('thumbnail').files[0]
+    if (thumbnail) {
+      try {
+        validateImage(thumbnail, labels.imageInvalid)
+      } catch (error) {
+        setMessage(error.message, 'error')
+        return
+      }
+    }
+
     busy = true
     controls.forEach((control) => {
       control.disabled = true
@@ -150,25 +163,39 @@ export default function initVideoUpload() {
     try {
       setMessage(labels.authorizeUpload)
 
-      const authorization = await requestJson(
-        form.action,
-        {
-          title: form.elements.namedItem('title').value,
-          description: form.elements.namedItem('description').value.trim() || null,
-          originalFilename: file.name,
-          contentType: file.type || 'video/mp4',
-          sizeBytes: file.size,
-        },
-        csrfToken
-      )
+      const payload = {
+        title: form.elements.namedItem('title').value,
+        description: form.elements.namedItem('description').value.trim() || null,
+        originalFilename: file.name,
+        contentType: file.type || 'video/mp4',
+        sizeBytes: file.size,
+      }
+      const signature = JSON.stringify(payload)
+      const reuseUpload = uploadedVideo?.file === file && uploadedVideo.signature === signature
+      const authorization = reuseUpload
+        ? uploadedVideo.authorization
+        : await requestJson(form.action, payload, csrfToken)
 
       progressContainer.hidden = false
-      setMessage(labels.uploading)
+      if (!reuseUpload) {
+        setMessage(labels.uploading)
+        await uploadFile(authorization.uploadUrl, file, labels, (percentage) => {
+          progress.value = percentage
+          setMessage(labels.uploadPercent.replace('PERCENT', String(percentage)))
+        })
+        uploadedVideo = { file, signature, authorization }
+      }
+      progress.value = 100
 
-      await uploadFile(authorization.uploadUrl, file, labels, (percentage) => {
-        progress.value = percentage
-        setMessage(labels.uploadPercent.replace('PERCENT', String(percentage)))
-      })
+      if (thumbnail) {
+        setMessage(labels.savingThumbnail)
+        await uploadImage(
+          form.dataset.thumbnailUrl.replace('VIDEO_ID', encodeURIComponent(authorization.videoId)),
+          thumbnail,
+          csrfToken,
+          labels.imageInvalid
+        )
+      }
 
       setMessage(labels.confirmingUpload)
 

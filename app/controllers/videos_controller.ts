@@ -22,6 +22,7 @@ export default class VideosController {
       .firstOrFail()
 
     try {
+      if (video.thumbnailBlobName) await this.storage.deleteBlob(video.thumbnailBlobName)
       await this.storage.deleteBlob(video.blobName)
       await Video.query().where('id', video.id).where('userId', video.userId).delete()
       session.flash('success', i18n.t('ui.removed'))
@@ -199,7 +200,7 @@ export default class VideosController {
       video
         .related('comments')
         .query()
-        .preload('user', (query) => query.select('id', 'fullName'))
+        .preload('user', (query) => query.select('id', 'fullName', 'avatarBlobName'))
         .orderBy('id', 'desc')
         .paginate(page, 20),
       this.reactionData(video, userId),
@@ -233,7 +234,7 @@ export default class VideosController {
     response.header('Cache-Control', 'no-store')
     const [data] = await Promise.all([
       this.interactionData(video, auth.user?.id, Number(request.input('page', 1))),
-      video.load('user', (query) => query.select('id', 'fullName')),
+      video.load('user', (query) => query.select('id', 'fullName', 'avatarBlobName')),
     ])
 
     return response.ok({ html: await view.render('partials/video_interactions', data) })
@@ -242,14 +243,14 @@ export default class VideosController {
   async show({ auth, params, request, view, response }: HttpContext) {
     const video = await Video.published()
       .where('id', params.id)
-      .preload('user', (query) => query.select('id', 'fullName'))
+      .preload('user', (query) => query.select('id', 'fullName', 'avatarBlobName'))
       .firstOrFail()
     const [playbackUrl, interactions, moreVideos] = await Promise.all([
       this.storage.generateReadUrl(video.blobName),
       this.interactionData(video, auth.user?.id, Number(request.input('page', 1))),
       Video.published()
         .whereNot('id', video.id)
-        .preload('user', (query) => query.select('id', 'fullName'))
+        .preload('user', (query) => query.select('id', 'fullName', 'avatarBlobName'))
         .orderBy('createdAt', 'desc')
         .orderBy('id', 'desc')
         .limit(6),

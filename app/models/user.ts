@@ -13,6 +13,12 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   @hasMany(() => Video)
   declare videos: HasMany<typeof Video>
 
+  get avatarUrl() {
+    return this.avatarBlobName
+      ? `/media/avatars/${this.id}?v=${encodeURIComponent(this.avatarBlobName)}`
+      : null
+  }
+
   get initials() {
     const [first, last] = (this.fullName?.trim() || this.email?.split('@')[0] || 'U').split(/\s+/)
     if (first && last) {

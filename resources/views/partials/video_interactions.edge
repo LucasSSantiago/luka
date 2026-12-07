@@ -5,6 +5,8 @@
     >
       @!avatar({
         initials: video.user.initials,
+        src: video.user.avatarUrl,
+        userId: video.user.id,
         'aria-hidden': 'true',
         class: 'inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-xs text-[var(--color-text)]',
       })
@@ -38,6 +40,8 @@
       })
         @!avatar({
           initials: auth.user.initials,
+        src: auth.user.avatarUrl,
+        userId: auth.user.id,
           'aria-hidden': 'true',
           class: 'inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-xs font-semibold text-[var(--color-text)]',
         })
@@ -79,6 +83,8 @@
           <li class="flex items-start gap-3 border-b border-[var(--color-border)] pb-4">
             @!avatar({
               initials: comment.user.initials,
+        src: comment.user.avatarUrl,
+        userId: comment.user.id,
               'aria-hidden': 'true',
               class: 'inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-xs font-semibold text-[var(--color-text)]',
             })

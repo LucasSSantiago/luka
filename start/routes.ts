@@ -2,8 +2,12 @@ import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 import { isSupportedLocale } from '#middleware/locale_middleware'
+const ImagesController = () => import('#controllers/images_controller')
 const AdminUsersController = () => import('#controllers/admin/users_controller')
 const AdminVideosController = () => import('#controllers/admin/videos_controller')
+
+router.get('/media/avatars/:id', [ImagesController, 'avatar']).as('images.avatar')
+router.get('/media/thumbnails/:id', [ImagesController, 'thumbnail']).as('images.thumbnail')
 
 router.get('/', [controllers.Videos, 'index']).as('home')
 
@@ -60,6 +64,15 @@ router
 router
   .group(() => {
     router.on('/dashboard').render('pages/dashboard').as('dashboard')
+    router.post('/perfil/avatar', [ImagesController, 'updateAvatar']).as('images.avatar.update')
+    router.delete('/perfil/avatar', [ImagesController, 'removeAvatar']).as('images.avatar.remove')
+    router
+      .post('/videos/:id/thumbnail', [ImagesController, 'updateThumbnail'])
+      .as('images.thumbnail.update')
+    router
+      .delete('/videos/:id/thumbnail', [ImagesController, 'removeThumbnail'])
+      .as('images.thumbnail.remove')
+
     router.post('logout', [controllers.Session, 'destroy'])
 
     router.get('/perfil', [controllers.Profile, 'show']).as('profile.show')

@@ -3,15 +3,16 @@ function message(name) {
 }
 
 export async function requestJson(url, payload, csrfToken, method = 'POST') {
+  const multipart = payload instanceof FormData
   const response = await fetch(url, {
     method,
     credentials: 'same-origin',
     headers: {
       'Accept': 'application/json',
-      'Content-Type': 'application/json',
+      ...(multipart ? {} : { 'Content-Type': 'application/json' }),
       'X-CSRF-TOKEN': csrfToken,
     },
-    body: payload === undefined ? undefined : JSON.stringify(payload),
+    body: payload === undefined ? undefined : multipart ? payload : JSON.stringify(payload),
   })
 
   if (response.redirected || response.status === 401) {
@@ -26,7 +27,9 @@ export async function requestJson(url, payload, csrfToken, method = 'POST') {
       : null
 
     throw new Error(
-      validationMessage || data.message || message('error')?.replace('STATUS', String(response.status))
+      validationMessage ||
+        data.message ||
+        message('error')?.replace('STATUS', String(response.status))
     )
   }
 

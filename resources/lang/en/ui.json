@@ -179,5 +179,20 @@
   "authPitch": "Care for your mind and body",
   "authPitchText": "Find wellness practices on Luka.",
   "searchResults": "Results for “{search}”",
-  "rememberHelp": "Stay signed in for up to 30 days on this device."
+  "rememberHelp": "Stay signed in for up to 30 days on this device.",
+  "imageInvalid": "Choose a valid, non-animated JPG, PNG or WebP image up to 5 MB and 20 megapixels.",
+  "imageHint": "JPG, PNG or WebP, up to 5 MB and 20 megapixels. The image will be resized automatically.",
+  "imagePreview": "Selected image preview",
+  "imageError": "Could not save the image. Please try again.",
+  "imageConflict": "The image was changed in another request. Refresh the page and try again.",
+  "imageSaved": "Image updated successfully.",
+  "imageRemoved": "Image removed.",
+  "profilePhoto": "Profile photo",
+  "editThumbnail": "Edit thumbnail",
+  "thumbnail": "Video thumbnail",
+  "thumbnailOptional": "Video thumbnail (optional)",
+  "saveImage": "Save image",
+  "removeImage": "Remove image",
+  "savingThumbnail": "Saving thumbnail…",
+  "close": "Close"
 }

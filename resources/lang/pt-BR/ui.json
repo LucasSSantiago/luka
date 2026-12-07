@@ -179,5 +179,20 @@
   "authPitch": "Cuide da mente e do corpo",
   "authPitchText": "Encontre práticas de bem-estar no Luka.",
   "searchResults": "Resultados para “{search}”",
-  "rememberHelp": "Mantenha sua conta conectada por até 30 dias neste dispositivo."
+  "rememberHelp": "Mantenha sua conta conectada por até 30 dias neste dispositivo.",
+  "imageInvalid": "Escolha uma imagem JPG, PNG ou WebP válida, sem animação, de até 5 MB e 20 megapixels.",
+  "imageHint": "JPG, PNG ou WebP, até 5 MB e 20 megapixels. A imagem será ajustada automaticamente.",
+  "imagePreview": "Prévia da imagem selecionada",
+  "imageError": "Não foi possível salvar a imagem. Tente novamente.",
+  "imageConflict": "A imagem foi alterada em outra solicitação. Atualize a página e tente novamente.",
+  "imageSaved": "Imagem atualizada com sucesso.",
+  "imageRemoved": "Imagem removida.",
+  "profilePhoto": "Foto de perfil",
+  "editThumbnail": "Editar thumbnail",
+  "thumbnail": "Thumbnail do vídeo",
+  "thumbnailOptional": "Thumbnail do vídeo (opcional)",
+  "saveImage": "Salvar imagem",
+  "removeImage": "Remover imagem",
+  "savingThumbnail": "Salvando thumbnail…",
+  "close": "Fechar"
 }

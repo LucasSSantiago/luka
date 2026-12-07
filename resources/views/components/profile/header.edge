@@ -2,7 +2,11 @@
 @let(isOwnProfile = $props.get('isOwnProfile', false))
 <header
   class="border-b border-[var(--color-border)]"
-  aria-label="{{ isOwnProfile ? t('ui.myProfile') : t('ui.profileOf', { name: user.fullName }) }}"
+  aria-label="{{
+    isOwnProfile
+      ? t('ui.myProfile')
+      : t('ui.profileOf', { name: user.fullName })
+  }}"
 >
   <div
     class="profile-cover h-60 w-full bg-[url('/images/profile/cover-light.svg')] bg-cover bg-center dark:bg-[url('/images/profile/cover-dark.svg')] max-[600px]:h-40"
@@ -16,8 +20,11 @@
     >
       @!avatar({
         initials: user.initials,
+        src: user.avatarUrl,
+        userId: user.id,
         currentUser: isOwnProfile,
         'aria-hidden': 'true',
+        class: 'h-full w-full',
       })
     </div>
     <div class="profile-details min-w-0 pt-3 lg:pt-4">
@@ -37,13 +44,15 @@
             @svg('lucide:video', {
               width: 16,
               height: 16,
-              class: 'shrink-0',
+              class: 'size-4 shrink-0',
               'aria-hidden': 'true',
             })
-            <span
-              x-text="videosError ? videosUnavailable : videoCountLabel"
-            >
-              {{ $props.get('videosError') ? t('ui.videosUnavailable') : t('ui.publishedCount', { count: $props.get('videoCount') }) }}
+            <span x-text="videosError ? videosUnavailable : videoCountLabel">
+              {{
+                $props.get('videosError')
+                  ? t('ui.videosUnavailable')
+                  : t('ui.publishedCount', { count: $props.get('videoCount') })
+              }}
             </span>
           </p>
         </div>
@@ -77,9 +86,11 @@
                 'data-unfollow': t('ui.unfollow'),
                 'data-follow-title': t('ui.followProfile'),
                 'data-saving': t('ui.saving'),
-                'x-bind:title': 'following ? $el.dataset.unfollow : $el.dataset.followTitle',
+                'x-bind:title':
+                  'following ? $el.dataset.unfollow : $el.dataset.followTitle',
                 'x-bind:class': "{ 'button--secondary': following }",
-                'x-text': 'followingBusy ? $el.dataset.saving : (following ? $el.dataset.following : $el.dataset.follow)',
+                'x-text':
+                  'followingBusy ? $el.dataset.saving : (following ? $el.dataset.following : $el.dataset.follow)',
               })
             @end
 

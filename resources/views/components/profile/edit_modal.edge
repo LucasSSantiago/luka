@@ -8,6 +8,16 @@
   x-on:close="editorClosed()"
   x-on:keydown.tab="trapFocus($event)"
 >
+  <section
+    class="mb-6 border-b border-[var(--color-border)] pb-6"
+    aria-label="{{ t('ui.profilePhoto') }}"
+  >
+    @!imageForm({
+      action: urlFor('images.avatar.update'),
+      id: 'profile-photo',
+      label: t('ui.profilePhoto'),
+    })
+  </section>
   <form
     class="flex flex-col gap-6"
     x-ref="editForm"
@@ -16,7 +26,9 @@
   >
     {{ csrfField() }}
     <div class="flex flex-col gap-2">
-      <h2 id="edit-profile-title" class="text-[28px] leading-[1.2] font-bold">{{ t('ui.editProfile') }}</h2>
+      <h2 id="edit-profile-title" class="text-[28px] leading-[1.2] font-bold">
+        {{ t('ui.editProfile') }}
+      </h2>
       <p id="edit-profile-description" class="hint">{{ t('ui.changeName') }}</p>
     </div>
     @ui.field({ name: 'profile-name', label: t('ui.fullName') })
@@ -35,7 +47,9 @@
         'x-bind:aria-invalid': 'nameInvalid',
         'aria-describedby': 'profile-name-error',
       })
-      <p id="profile-name-error" class="error" x-show="nameInvalid" x-cloak>{{ t('ui.enterName') }}</p>
+      <p id="profile-name-error" class="error" x-show="nameInvalid" x-cloak>
+        {{ t('ui.enterName') }}
+      </p>
     @end
     @alert.root({
       variant: 'destructive',

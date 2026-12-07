@@ -36,8 +36,10 @@ export class UserFollowSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'role', 'updatedAt'] as const
+  static $columns = ['avatarBlobName', 'createdAt', 'email', 'fullName', 'id', 'password', 'role', 'updatedAt'] as const
   $columns = UserSchema.$columns
+  @column()
+  declare avatarBlobName: string | null
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
   @column()
@@ -81,7 +83,7 @@ export class VideoLikeSchema extends BaseModel {
 }
 
 export class VideoSchema extends BaseModel {
-  static $columns = ['blobName', 'contentType', 'createdAt', 'description', 'id', 'originalFilename', 'sizeBytes', 'status', 'title', 'updatedAt', 'userId'] as const
+  static $columns = ['blobName', 'contentType', 'createdAt', 'description', 'id', 'originalFilename', 'sizeBytes', 'status', 'thumbnailBlobName', 'title', 'updatedAt', 'userId'] as const
   $columns = VideoSchema.$columns
   @column()
   declare blobName: string
@@ -99,6 +101,8 @@ export class VideoSchema extends BaseModel {
   declare sizeBytes: bigint | number | null
   @column()
   declare status: string
+  @column()
+  declare thumbnailBlobName: string | null
   @column()
   declare title: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })

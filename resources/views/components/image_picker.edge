@@ -1,0 +1,23 @@
+@let(id = $props.get('id'))
+<div data-image-picker class="space-y-3">
+  <label for="{{ id }}" class="block text-sm font-medium">{{ $props.get('label') }}</label>
+  <input
+    id="{{ id }}"
+    name="{{ $props.get('name', 'image') }}"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    data-image-input
+    data-invalid="{{ t('ui.imageInvalid') }}"
+    aria-describedby="{{ id }}-help"
+    class="block w-full min-w-0 text-sm text-[var(--color-text-soft)] file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--color-primary-soft)] file:px-3 file:py-2 file:font-medium file:text-[var(--color-text)]"
+  />
+  <p id="{{ id }}-help" class="text-xs leading-5 text-[var(--color-text-muted)]">
+    {{ t('ui.imageHint') }}
+  </p>
+  <img
+    data-image-preview
+    hidden
+    alt="{{ t('ui.imagePreview') }}"
+    class="max-h-48 max-w-full rounded-xl object-contain"
+  />
+</div>

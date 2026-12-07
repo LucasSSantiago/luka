@@ -1,27 +1,41 @@
-@let(nameInitials = $props.get('initials'))
-@let(classes = [])
-@if($props.get('src'))
-  <img {{
-    $props
-      .except(['initials', 'name', 'currentUser'])
-      .merge({ class: classes })
-      .toAttrs()
-  }} />
-@elseif(nameInitials)
-  <span {{
-    $props
-      .except(['initials', 'name', 'src', 'currentUser'])
-      .merge({ class: classes })
-      .merge(
-        $props.get('currentUser')
-          ? {
-              'data-initials': nameInitials,
-              'x-text': '$store.currentUser.initials ?? $el.dataset.initials',
-            }
-          : {},
-      )
-      .toAttrs()
-  }}>
-    {{ nameInitials.toUpperCase() }}
-  </span>
-@end
+@let(nameInitials = $props.get('initials', ''))
+@let(src = $props.get('src'))
+<span {{
+  $props
+    .except(['initials', 'name', 'src', 'currentUser', 'userId'])
+    .merge({
+      class: ['inline-flex items-center justify-center overflow-hidden rounded-full'],
+      'data-avatar-user': $props.get('userId'),
+      'data-avatar-url': src || '',
+      'x-data': "{ imageUrl: $el.dataset.avatarUrl, imageFailed: false }",
+      'x-on:avatar-updated.window': "if (String($event.detail.id) === $el.dataset.avatarUser) { imageFailed = false; imageUrl = $event.detail.imageUrl || '' }",
+    })
+    .toAttrs()
+}}>
+  <img
+    @if(src)
+      src="{{ src }}"
+    @else
+      style="display: none"
+    @end
+    alt=""
+    class="h-full w-full object-cover"
+    loading="lazy"
+    decoding="async"
+    x-bind:src="imageUrl || null"
+    x-show="imageUrl && !imageFailed"
+    x-on:error="imageFailed = true"
+    x-on:load="imageFailed = false"
+  />
+  <span
+    data-avatar-initials
+    x-show="!imageUrl || imageFailed"
+    @if(src)
+      style="display: none"
+    @end
+    @if($props.get('currentUser'))
+      data-initials="{{ nameInitials }}"
+      x-text="$store.currentUser.initials ?? $el.dataset.initials"
+    @end
+  >{{ nameInitials.toUpperCase() }}</span>
+</span>

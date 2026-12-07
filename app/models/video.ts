@@ -11,6 +11,12 @@ export default class Video extends VideoSchema {
   @hasMany(() => VideoComment)
   declare comments: HasMany<typeof VideoComment>
 
+  get thumbnailUrl() {
+    return this.thumbnailBlobName
+      ? `/media/thumbnails/${this.id}?v=${encodeURIComponent(this.thumbnailBlobName)}`
+      : null
+  }
+
   static published() {
     return this.query().where('status', 'ready')
   }

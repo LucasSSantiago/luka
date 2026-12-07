@@ -28,6 +28,9 @@
         class="flex flex-col gap-6 p-6 sm:p-8 [&_.button]:rounded-[var(--radius-lg)]! [&_.button]:text-sm! [&_.button]:font-medium!"
         data-choose-video="{{ t('ui.chooseVideo') }}"
         data-change-video="{{ t('ui.changeVideo') }}"
+        data-thumbnail-url="{{ urlFor('images.thumbnail.update', { id: 'VIDEO_ID' }) }}"
+        data-image-invalid="{{ t('ui.imageInvalid') }}"
+        data-saving-thumbnail="{{ t('ui.savingThumbnail') }}"
         data-watch-url="{{ urlFor('videos.show', { id: 'VIDEO_ID' }) }}"
         data-complete-url="{{ urlFor('videos.uploads.complete', { id: 'VIDEO_ID' }) }}"
         data-azure-rejected="{{ t('ui.azureRejected', { status: 'STATUS' }) }}"
@@ -115,7 +118,11 @@
             class="w-full resize-y rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-page)] px-4 py-3 text-sm leading-6 text-[var(--color-text)] transition-colors focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-focus-ring)]"
           ></textarea>
         @end
-
+        @!imagePicker({
+          id: 'video-thumbnail',
+          name: 'thumbnail',
+          label: t('ui.thumbnailOptional'),
+        })
         <div id="upload-progress-container" hidden>
           <label for="upload-progress" class="text-sm text-[var(--color-text-soft)]">
             {{ t('ui.uploadProgress') }}

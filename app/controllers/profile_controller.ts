@@ -9,7 +9,7 @@ export default class ProfileController {
       .related('videos')
       .query()
       .where('status', 'ready')
-      .preload('user', (query) => query.select('id', 'fullName'))
+      .preload('user', (query) => query.select('id', 'fullName', 'avatarBlobName'))
       .orderBy('createdAt', 'desc')
   }
 
@@ -48,6 +48,7 @@ export default class ProfileController {
           id: user.id,
           fullName: user.fullName,
           initials: user.initials,
+          avatarUrl: user.avatarUrl,
         }
 
     return view.render('pages/profile', {
@@ -65,7 +66,7 @@ export default class ProfileController {
 
   async publicProfile(ctx: HttpContext) {
     const user = await User.query()
-      .select('id', 'fullName')
+      .select('id', 'fullName', 'avatarBlobName')
       .where('id', ctx.params.id)
       .firstOrFail()
     if (ctx.auth.user?.id === user.id) {
@@ -87,7 +88,10 @@ export default class ProfileController {
 
   async publicVideos({ params, view, response, i18n }: HttpContext) {
     response.header('Cache-Control', 'no-store')
-    const user = await User.query().select('id', 'fullName').where('id', params.id).firstOrFail()
+    const user = await User.query()
+      .select('id', 'fullName', 'avatarBlobName')
+      .where('id', params.id)
+      .firstOrFail()
     const videos = await this.publishedVideos(user)
     return response.ok({
       html: await view.render('components/profile/videos', { videos, isOwnProfile: false }),

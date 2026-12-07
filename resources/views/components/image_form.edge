@@ -1,0 +1,33 @@
+<form
+  action="{{ $props.get('action') }}"
+  method="POST"
+  enctype="multipart/form-data"
+  data-image-form
+  data-saving="{{ t('ui.saving') }}"
+  data-error="{{ t('ui.imageError') }}"
+  class="space-y-3"
+>
+  {{ csrfField() }}
+  @!imagePicker({ id: $props.get('id'), label: $props.get('label') })
+  <div class="flex flex-wrap gap-2">
+    @!ui.button({
+      text: t('ui.saveImage'),
+      type: 'submit',
+      class: 'min-h-9! px-3! text-sm',
+    })
+    @!ui.button({
+      text: t('ui.removeImage'),
+      type: 'submit',
+      value: 'remove',
+      name: 'imageOperation',
+      formnovalidate: true,
+      class: 'button--secondary min-h-9! px-3! text-sm',
+    })
+  </div>
+  <p
+    data-image-status
+    role="status"
+    aria-live="polite"
+    class="text-sm text-[var(--color-text-muted)]"
+  ></p>
+</form>

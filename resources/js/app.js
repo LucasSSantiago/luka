@@ -1,3 +1,4 @@
+import initImageUpload from './image_upload.js'
 import Alpine from 'alpinejs'
 import initVideoUpload from './video_upload.js'
 import initVideoInteractions from './video_interactions.js'
@@ -38,6 +39,7 @@ Alpine.data('themeToggle', function () {
   }
 })
 
+initImageUpload()
 initVideoUpload()
 initVideoInteractions()
 

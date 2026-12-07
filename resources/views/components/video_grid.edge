@@ -1,13 +1,25 @@
 @let(compact = $props.get('compact', false))
-<div class="{{ compact ? 'grid gap-3' : 'video-grid grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3' }}">
+<div
+  class="{{
+    compact
+      ? 'grid gap-3'
+      : 'video-grid grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3'
+  }}"
+>
   @each(video in $props.get('videos', []))
     @!videoCard({
       title: video.title,
+      videoId: video.id,
+      thumbnail: video.thumbnailUrl,
+      authorAvatar: video.user.avatarUrl,
       author: video.user.fullName,
       authorId: video.user.id,
       authorInitials: video.user.initials,
       liveAuthor: $props.get('ownVideos', false),
-      removableVideoId: $props.get('ownVideos', false) && auth.user?.id === video.user.id ? video.id : undefined,
+      removableVideoId:
+        $props.get('ownVideos', false) && auth.user?.id === video.user.id
+          ? video.id
+          : undefined,
       publishedAt: video.createdAt,
       compact,
       route: 'videos.show',

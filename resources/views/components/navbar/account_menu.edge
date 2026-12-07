@@ -13,8 +13,11 @@
     >
       @!avatar({
         initials: auth.user.initials,
+        src: auth.user.avatarUrl,
+        userId: auth.user.id,
         currentUser: true,
         'aria-hidden': 'true',
+        class: 'h-full w-full',
       })
     </summary>
     <div

@@ -14,6 +14,8 @@
 @let(hasLink = $props.get('href') || $props.get('route'))
 @let(authorAvatarProps = {
   initials: $props.get('authorInitials'),
+  src: $props.get('authorAvatar'),
+  userId: $props.get('authorId'),
   currentUser: $props.get('liveAuthor', false),
   'aria-hidden': 'true',
   class:
@@ -24,6 +26,8 @@
   $props
     .except([
       'title',
+      'videoId',
+      'authorAvatar',
       'category',
       'duration',
       'author',
@@ -51,20 +55,23 @@
     @!videoCardActions({ videoId: $props.get('removableVideoId') })
   @end
   <div class="relative aspect-video shrink-0 overflow-hidden {{ compact ? 'rounded-lg' : 'rounded-[20px]' }}">
-    @if(thumbnail)
-      <img
+    <div class="video-cover__art" aria-hidden="true">
+      <span class="video-cover__wave"></span>
+      <span class="video-cover__play"></span>
+    </div>
+    <img
+      data-thumbnail-video="{{ $props.get('videoId') }}"
+      @if(thumbnail)
         src="{{ thumbnail }}"
-        alt=""
-        loading="lazy"
-        decoding="async"
-        class="h-full w-full object-cover"
-      />
-    @else
-      <div class="video-cover__art" aria-hidden="true">
-        <span class="video-cover__wave"></span>
-        <span class="video-cover__play"></span>
-      </div>
-    @end
+      @else
+        hidden
+      @end
+      alt=""
+      loading="lazy"
+      decoding="async"
+      x-on:error="$el.hidden = true"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
     @if(duration)
       <span
         class="absolute right-4 bottom-4 min-w-14 rounded-[var(--radius-md)] bg-[#28223f] px-2.5 py-1 text-center text-xs leading-[18px] font-medium text-[var(--palette-white)]"
